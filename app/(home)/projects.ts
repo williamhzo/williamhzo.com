@@ -1,8 +1,9 @@
 import type { StaticImageData } from "next/image";
 import { paths } from "@/constants";
 import athena from "@/public/work/athena.webp";
-import maximals from "@/public/work/maximals.webp";
+import klap from "@/public/work/klap.webp";
 import quartier from "@/public/work/quartier.webp";
+import scenes from "@/public/work/scenes.webp";
 import shape from "@/public/work/shape.webp";
 
 export type ProjectProps = {
@@ -25,17 +26,30 @@ export type ProjectProps = {
 /** Each project gets a screen in a colour from the work itself. */
 export const projects: ProjectProps[] = [
   {
-    title: "Maximals",
+    title: "Scenes",
     description:
-      "Designed and built the product experience and onchain interactions for this art collection by MACBETH.",
-    url: paths.maximals,
-    domain: "maximals.shape.network",
-    image: maximals,
-    ground: "#0e4f47",
-    ink: "#f6e7d6",
-    focus: "35% 70%",
-    focusSmall: "35% 50%",
-    focusSquare: "14% 50%",
+      "Designed and built a live player for handpicked independent radio stations around the world.",
+    url: paths.scenes,
+    domain: "scenesradio.com",
+    image: scenes,
+    ground: "#ea1aff",
+    ink: "#0d0d0f",
+    focus: "50% 0",
+    focusSmall: "0 0",
+    focusSquare: "0 0",
+  },
+  {
+    title: "Klap",
+    description:
+      "Building and shipping products for tech startups, from strategy and UX to full-stack code.",
+    url: paths.klap,
+    domain: "klap.cc",
+    image: klap,
+    ground: "#ff5b52",
+    ink: "#2b0a0c",
+    focus: "50% 0",
+    focusSmall: "0 0",
+    focusSquare: "0 0",
   },
   {
     title: "Quartier",
@@ -53,7 +67,8 @@ export const projects: ProjectProps[] = [
   },
   {
     title: "Shape",
-    description: "The network for onchain objects.",
+    description:
+      "Designed and built marketplaces, agentic fintech products and open-source builder tools.",
     url: paths.shape,
     domain: "shape.network",
     image: shape,
@@ -64,10 +79,11 @@ export const projects: ProjectProps[] = [
     focusSquare: "50% 0",
   },
   {
-    title: "Athena Research",
-    description: "Keep aviation moving.",
+    title: "Athena",
+    description:
+      "Built shared digital records for aerospace parts, from architecture to design.",
     url: paths.athena,
-    domain: "athenaresearch.xyz",
+    domain: "athena.aero",
     image: athena,
     ground: "#d9d4ff",
     ink: "#3a2ec4",

@@ -67,9 +67,8 @@ function Contact() {
       </span>
       <div className={styles.aside}>
         <p className={styles.today}>
-          Paris based, always open to chat about AI tools & workflows, design,
-          craft, building communities, product, motorcycles, shipping fast &
-          more.
+          Based in Paris. Always happy to talk product, design, AI tools,
+          motorcycles or coffee.
         </p>
         <ul role="list" className={styles.elsewhere}>
           {elsewhere.map((link) => (

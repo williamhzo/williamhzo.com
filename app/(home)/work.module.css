@@ -36,9 +36,9 @@
   margin-top: -100svh;
 }
 
-/* Three looks, then the last one until the stage has scrolled away */
+/* Four looks, then the last one until the stage has scrolled away */
 .looks {
-  height: 440svh;
+  height: 530svh;
 }
 
 .look {
