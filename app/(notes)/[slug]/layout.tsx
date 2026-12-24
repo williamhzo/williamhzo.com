@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default function MdxLayout({ children }: { children: React.ReactNode }) {
   return (
-    <section className="prose mx-auto flex flex-col items-start gap-6 p-5 pt-24">
+    <section className="prose mx-auto flex flex-col items-start gap-6 p-5 pt-24 pb-29">
       <Link
         href="/"
         className="text-muted-foreground hover:text-accent flex items-center gap-1 font-normal no-underline transition-colors duration-150"

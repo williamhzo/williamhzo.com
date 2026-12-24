@@ -26,25 +26,3 @@ export const Link = ({ href, children, className }: LinkProps) => {
     </NextLink>
   );
 };
-
-export const InlineLink = ({
-  href,
-  children,
-  className,
-}: {
-  href: string;
-  children: ReactNode;
-  className?: string;
-}) => {
-  return (
-    <Link
-      href={href}
-      className={cn(
-        "text-accent font-medium underline hover:no-underline",
-        className,
-      )}
-    >
-      {children}
-    </Link>
-  );
-};

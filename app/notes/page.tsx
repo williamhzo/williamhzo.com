@@ -15,7 +15,7 @@ export default async function NotesPage() {
   const posts = await getBlogPosts();
 
   return (
-    <section className="mx-auto flex max-w-(--breakpoint-md) flex-col gap-6 px-6 pt-24">
+    <section className="mx-auto flex max-w-(--breakpoint-md) flex-col gap-6 px-6 pt-24 pb-24">
       <Link
         href="/"
         className="text-muted-foreground hover:text-accent font-normal transition-colors duration-150"

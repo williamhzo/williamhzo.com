@@ -13,6 +13,7 @@ export const paths = {
   shape: "https://shape.network",
   athena: "https://athenaresearch.xyz",
   quartier: "https://quartier.sh",
+  maximals: "https://maximals.shape.network",
   builderkit: "https://github.com/shape-network/builder-kit",
   shapeoflife: "https://github.com/williamhzo/shape-of-life",
 };
