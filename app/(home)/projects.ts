@@ -36,13 +36,13 @@ export const projects: ProjectProps[] = [
   {
     title: "Scenes",
     description:
-      "The best independent radio stations each hide behind their own tiny play button. I designed and built one good player for them all.",
+      "Every independent radio station hides behind its own tiny play button. I designed and built one player for the good ones.",
     role: "Design and engineering",
     years: "2026 – now",
     facts: [
-      "190+ handpicked stations in 40+ countries",
+      "About 190 handpicked stations in 42 countries",
       "On the web and Android, iPhone in beta",
-      "Live from a narrowboat, a container and a park kiosk",
+      "One is on a narrowboat, one in a shipping container",
     ],
     url: paths.scenes,
     domain: "scenesradio.com",
@@ -57,12 +57,12 @@ export const projects: ProjectProps[] = [
   {
     title: "Klap",
     description:
-      "Startups outgrow their tools fast. I design and build the next ones, from strategy and UX to full-stack code.",
+      "Startups outgrow their tools fast. I find out what’s getting in the way, then design and build something better.",
     role: "Product Engineer",
     years: "2026 – now",
     facts: [
-      "A small team of former startup operators",
-      "Custom tools, automation and AI workflows",
+      "A four-person team of former tech operators",
+      "Custom tools, sales ops, automation and AI",
       "Scenes is one of its in-house products",
     ],
     url: paths.klap,
@@ -101,7 +101,7 @@ export const projects: ProjectProps[] = [
   {
     title: "Shape",
     description:
-      "Shape is an Ethereum network for digital art. I designed and built marketplaces, agentic fintech products and the open-source kit builders start from.",
+      "Shape is an Ethereum network for digital art. I designed and built marketplaces and agentic fintech products, plus open-source tools for other developers.",
     role: "Product Engineer",
     years: "2024 – 2026",
     facts: [
@@ -109,7 +109,7 @@ export const projects: ProjectProps[] = [
       "An MCP server that lets AI agents read the chain",
       "Hackathons, guides and most of the docs",
     ],
-    source: { label: "Shape on GitHub", url: paths.shapeRepos },
+    source: { label: "Builder Kit on GitHub", url: paths.builderkit },
     url: paths.shape,
     domain: "shape.network",
     image: shape,
@@ -127,8 +127,8 @@ export const projects: ProjectProps[] = [
     role: "Staff Product Engineer",
     years: "2025 – 2026",
     facts: [
-      "Several products, from infrastructure to interface",
-      "Back to aerospace, after Airbus supply chain work",
+      "One record per part, a separate view for each company",
+      "Full stack, across several products",
     ],
     url: paths.athena,
     domain: "athena.aero",

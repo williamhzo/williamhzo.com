@@ -3,9 +3,9 @@ import { paths } from "@/constants";
 export const about = {
   title: "Hi",
   paragraphs: [
-    "I’m William, a product engineer in Paris. I’m happiest where product, design and engineering overlap, which is how I usually end up doing all three.",
-    "I trained as a mechanical engineer. I pulled metal parts apart in a test lab, helped build a 20,000 m² car park in Bordeaux and rolled out supply chain software for Airbus.",
-    "Then I spent 13 months backpacking through 19 countries, teaching myself to code on the way. I came back, became the first frontend engineer at Mansa, and have been shipping products since.",
+    "I’m William, a product engineer in Paris. I figure out what to build, design it and write the code, usually in that order.",
+    "I trained as a mechanical engineer. I pulled metal parts apart in a test lab, helped build a 20,000 m² car park in Bordeaux and rolled out supply chain software for Airbus as a Capgemini consultant.",
+    "Then I spent 13 months backpacking through 19 countries, teaching myself to code on the way. I came back, became the first frontend engineer at Mansa and ended up leading a team of four.",
   ],
   languages: "French, English, Spanish and a little Portuguese",
   path: [
@@ -26,14 +26,20 @@ export const about = {
       company: "Mansa",
       role: "Frontend Engineer, then Lead",
       years: "2020 – 2022",
-      note: "First frontend hire, then a team of four",
+      note: "First frontend engineer, then led a team of four",
+    },
+    {
+      company: "Capgemini",
+      role: "Consultant",
+      years: "2017 – 2019",
+      note: "Supply chain software for Airbus",
     },
   ],
 };
 
 export const colophon = {
-  text: "The fish is TypeScript on a canvas. No video, no library. Go on, poke it.",
-  link: { label: "Read its source", url: paths.repo },
+  text: "The fish is drawn in TypeScript, on a canvas. Go on, poke it.",
+  link: { label: "Read its source", url: paths.fish },
 };
 
 export const notFound = {
