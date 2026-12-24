@@ -73,16 +73,18 @@ export function mountBlink(page: HTMLElement, canvas: HTMLCanvasElement) {
         if (held > HELD) held = 0;
       }
     } else shut += (near * HEAVY - shut) * (1 - Math.exp(-dt * 11));
-    page.style.setProperty("--shut", shut.toFixed(4));
+    const { style } = layers[current];
+    style.setProperty("--shut", shut.toFixed(4));
     // Starts after the point the links land on. The old picture stays where it is until the lids meet.
     if (index === current) drift = clamp((through - 0.32) / 0.68, 0, 1);
-    page.style.setProperty("--drift", drift.toFixed(4));
+    style.setProperty("--drift", drift.toFixed(4));
     inside.toggleAttribute("data-dark", shut > 0.2);
 
     if (!progress) view.shut();
     if (progress < 1)
       return {
         seat: firstSeat,
+        isPinned: true,
         puff: clamp(progress * 5, 0, 1),
         zoom: progress ? { progress, onPupil: view.through } : undefined,
       };
@@ -90,6 +92,7 @@ export function mountBlink(page: HTMLElement, canvas: HTMLCanvasElement) {
     return {
       seat: isInside ? firstSeat : seat,
       isAway: isInside,
+      isPinned: isInside,
       paintOver:
         shut > 0.001
           ? (ctx) => drawEyelids(ctx, width, height, shut)

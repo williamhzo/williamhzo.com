@@ -66,6 +66,8 @@ type Direction = {
   zoom?: Zoom;
   /** There is no fish to see. */
   isAway?: boolean;
+  /** What the fish belongs to stays where it is while the page scrolls. */
+  isPinned?: boolean;
   /** Draws over everything, the fish included. */
   paintOver?: (ctx: CanvasRenderingContext2D) => void;
 };
@@ -174,6 +176,7 @@ export function mountEngine(
   let width = 0;
   let height = 0;
   let frame = 0;
+  let isReady = false;
   let last = performance.now();
 
   // Puffing
@@ -245,6 +248,7 @@ export function mountEngine(
     heldUntil = now + 1900;
     velocity += isHeld ? 5 : 3;
     squashVelocity -= 5;
+    wake();
   }
 
   const isOnFish = (event: MouseEvent) =>
@@ -262,6 +266,7 @@ export function mountEngine(
     pointer.x = event.clientX;
     pointer.y = event.clientY;
     pointer.seen = event.pointerType === "mouse";
+    wake();
     if (event.type !== "pointerdown") return;
     // A finger may be about to scroll, so a touch only counts once it ends in a click.
     isTouch = event.pointerType !== "mouse";
@@ -438,6 +443,7 @@ export function mountEngine(
   let isSettling = false;
 
   let lastScroll = window.scrollY;
+  /** Moves everything on by a frame. Returns whether anything is left to move after it. */
   function step(now: number) {
     const dt = clamp((now - last) / 1000, 0.001, 1 / 24);
     last = now;
@@ -448,6 +454,7 @@ export function mountEngine(
       ? -Infinity
       : (window.scrollY - lastScroll) / height;
     isSettling = false;
+    const isScrolling = window.scrollY !== lastScroll;
     lastScroll = window.scrollY;
     const ease = (speed: number) => (still ? 1 : 1 - Math.exp(-dt * speed));
 
@@ -456,6 +463,7 @@ export function mountEngine(
       puff: led = 0,
       zoom,
       isAway = false,
+      isPinned = false,
       paintOver,
     } = direct({
       width,
@@ -581,12 +589,13 @@ export function mountEngine(
 
     const air = Math.max(0, (hop - 0.12) / 0.88);
     const eased = air * air * (3 - 2 * air);
-    const climb =
-      y < takeoff.y - 120
-        ? 1 - (1 - Math.min(1, hop / 0.62)) ** 3
-        : y > takeoff.y + 120
-          ? air ** 2.6
-          : eased;
+    const above = takeoff.y - y;
+    // The page can move the seat past where it took off from, so one curve fades into the other.
+    const climb = mix(
+      eased,
+      above > 0 ? 1 - (1 - Math.min(1, hop / 0.62)) ** 3 : air ** 2.6,
+      clamp(Math.abs(above) / 240, 0, 1),
+    );
     const leap = clamp(headroom - size * TOP_WITH_SPINES + 6, 0, LEAP);
     const before = place;
     place = {
@@ -637,6 +646,10 @@ export function mountEngine(
         (still ? 0 : Math.sin(now / 19) * 0.09 * leak) - drift * place.facing,
       stretch: clamp(squash + Math.abs(drift) * 0.5, 0.7, 1.35),
     };
+
+    // Phones scroll without waiting for this. On a title the canvas is part of the page, so both move as one.
+    canvas.style.position = isPinned ? "" : "absolute";
+    canvas.style.transform = isPinned ? "" : `translateY(${lastScroll}px)`;
 
     // Clear only what the last frame drew
     for (const rect of dirty) ctx.clearRect(...rect);
@@ -740,7 +753,13 @@ export function mountEngine(
     lastFish = fish;
     wasGone = isGone;
 
-    if (still) return;
+    if (still) return isScrolling || now < heldUntil + 400;
+    let isMoving =
+      isScrolling ||
+      !isAway ||
+      !!paintOver ||
+      !!leaving ||
+      Math.abs(velocity) > 0.01;
     for (const one of groups.values()) {
       const isHere = one === group;
       if (!isHere && one.isResting) continue;
@@ -758,30 +777,51 @@ export function mountEngine(
         ratio,
         rect.left,
       );
+      // Letters around a fish never rest, but nobody sees these while it is away.
+      isMoving ||= !one.isResting && !(isHere && isAway);
     }
+    return isMoving;
   }
 
   function loop(now: number) {
-    step(now);
+    frame = step(now) ? requestAnimationFrame(loop) : 0;
+  }
+
+  /** Starts the loop again, which stops when there is nothing to move. */
+  function wake() {
+    if (frame || !isReady) return;
+    last = performance.now();
     frame = requestAnimationFrame(loop);
   }
 
-  const sizing = new ResizeObserver(resize);
+  const sizing = new ResizeObserver(() => {
+    resize();
+    wake();
+  });
   document.fonts.ready.then(() => {
     if (signal.aborted) return;
     page.querySelectorAll<HTMLElement>("[data-shoved]").forEach(kern);
     resize();
     sizing.observe(canvas);
-    last = performance.now();
-    frame = requestAnimationFrame(loop);
+    isReady = true;
+    wake();
   });
+  window.addEventListener("scroll", wake, { passive: true, signal });
   window.addEventListener("pointermove", onPointer, { passive: true, signal });
   window.addEventListener("pointerdown", onPointer, { signal });
   page.addEventListener("click", onClick, { capture: true, signal });
   page.addEventListener(POKE, onPoke, { signal });
-  page.addEventListener(SETTLE, () => (isSettling = true), { signal });
+  page.addEventListener(
+    SETTLE,
+    () => {
+      isSettling = true;
+      wake();
+    },
+    { signal },
+  );
 
   return () => {
+    isReady = false;
     cleanUp.abort();
     cancelAnimationFrame(frame);
     sizing.disconnect();

@@ -8,7 +8,7 @@
   --text: clamp(1.25rem, 1.8vw, 2.25rem);
   position: relative;
   isolation: isolate;
-  overflow-x: clip;
+  overflow: clip;
   background: var(--blue);
   color: #fff;
   font-family: var(--font-geist-sans);
