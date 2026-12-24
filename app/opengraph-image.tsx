@@ -33,10 +33,9 @@ export default async function Image() {
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          <div style={{ fontSize: 48 }}>William Hzo</div>
+          <div style={{ fontSize: 48 }}>William</div>
           <div style={{ fontSize: 28, color: "#697282" }}>
-            AI-native product engineer, building impactful user experiences,
-            fast.
+            {site.description}
           </div>
         </div>
         <div style={{ fontSize: 20, color: "#9ca3af" }}>{site.domain}</div>

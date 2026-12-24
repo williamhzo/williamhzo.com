@@ -9,11 +9,13 @@ import { Stage } from "./stage";
 import { Work } from "./work";
 
 const elsewhere = [
-  { label: "Email", href: "mailto:hi@williamhzo.com" },
+  { label: "Calendar", href: paths.cal },
   { label: "X", href: paths.x },
   { label: "GitHub", href: paths.github },
   { label: "LinkedIn", href: paths.linkedin },
 ];
+
+const featuredPosts = ["shape", "pixel-perfect"];
 
 const monthYear = new Intl.DateTimeFormat("en", {
   month: "short",
@@ -35,7 +37,9 @@ export default function Home() {
 }
 
 async function Writing() {
-  const posts = await getBlogPosts();
+  const posts = (await getBlogPosts()).filter(({ slug }) =>
+    featuredPosts.includes(slug),
+  );
 
   return (
     <section id="writing" className={styles.writing}>
@@ -55,6 +59,9 @@ async function Writing() {
           </li>
         ))}
       </ul>
+      <Link href={paths.notes} className={styles.allNotes}>
+        All notes
+      </Link>
     </section>
   );
 }
@@ -79,7 +86,7 @@ function Contact() {
         </ul>
       </div>
       <h2 className={styles.closing}>
-        <Link href={paths.cal}>
+        <Link href={paths.email}>
           <span data-riser className={styles.riser}>
             <Title seat="i" swell={0.9}>
               Get in touch

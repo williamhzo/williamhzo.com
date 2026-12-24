@@ -1,8 +1,10 @@
 export const paths = {
   // internal
+  notes: "/notes",
   post: (slug: string) => `/${slug}`,
 
   // external
+  email: "mailto:hi@williamhzo.com",
   x: "https://x.com/williamhzo",
   github: "https://github.com/williamhzo",
   repo: "https://github.com/williamhzo/williamhzo.com",
@@ -23,4 +25,6 @@ export const paths = {
 export const site = {
   url: "https://www.williamhzo.com",
   domain: "www.williamhzo.com",
+  description:
+    "AI-native product engineer with a keen eye for design, building high value user experiences, fast.",
 };
