@@ -101,7 +101,7 @@ export const projects: ProjectProps[] = [
   {
     title: "Shape",
     description:
-      "Shape is an Ethereum network for digital art. I designed and built marketplaces and agentic fintech products, plus open-source tools for other developers.",
+      "Shape is an Ethereum network for digital art. I designed and built marketplaces and agentic fintech products, plus open-source tools for developers.",
     role: "Product Engineer",
     years: "2024 – 2026",
     facts: [
