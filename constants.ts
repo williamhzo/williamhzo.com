@@ -16,7 +16,9 @@ export const paths = {
   klap: "https://klap.cc",
   shape: "https://shape.network",
   athena: "https://athena.aero",
+  shapeRepos: "https://github.com/shape-network",
   quartier: "https://quartier.sh",
+  quartierRepo: "https://github.com/williamhzo/quartier",
   maximals: "https://maximals.shape.network",
   builderkit: "https://github.com/shape-network/builder-kit",
   shapeoflife: "https://github.com/williamhzo/shape-of-life",
@@ -25,6 +27,7 @@ export const paths = {
 export const site = {
   url: "https://www.williamhzo.com",
   domain: "www.williamhzo.com",
+  title: "William, product engineer in Paris",
   description:
     "AI-native product engineer with a keen eye for design, building high value user experiences, fast.",
 };
