@@ -1,13 +1,12 @@
 import { Link } from "@/components/link";
 import { paths } from "@/constants";
 import { getBlogPosts } from "@/lib/blog";
+import { Header } from "./header";
 import styles from "./home.module.css";
+import { Seat, Title } from "./lettering";
 import { Opening } from "./opening";
-import { Project } from "./project";
-import { projects } from "./projects";
-import { Seat } from "./seat";
 import { Stage } from "./stage";
-import { Title } from "./title";
+import { Work } from "./work";
 
 const elsewhere = [
   { label: "Email", href: "mailto:hi@williamhzo.com" },
@@ -25,38 +24,13 @@ const monthYear = new Intl.DateTimeFormat("en", {
 export default function Home() {
   return (
     <Stage>
-      <Header />
-      <Opening />
-      <Work />
+      <Work>
+        <Header />
+        <Opening />
+      </Work>
       <Writing />
       <Contact />
     </Stage>
-  );
-}
-
-function Header() {
-  return (
-    <header className={styles.header}>
-      <p>William</p>
-      <nav className={styles.nav}>
-        <Link href="#work">Work</Link>
-        <Link href="#writing">Writing</Link>
-        <Link href="#contact">Get in touch</Link>
-      </nav>
-    </header>
-  );
-}
-
-function Work() {
-  return (
-    <section>
-      <h2 id="work" className={styles.heading}>
-        Work
-      </h2>
-      {projects.map((project) => (
-        <Project key={project.title} {...project} />
-      ))}
-    </section>
   );
 }
 
@@ -91,24 +65,29 @@ function Contact() {
       <span className={styles.edge}>
         <Seat fit={0.17} swell={0.65} />
       </span>
-      <p className={styles.today}>
-        Paris based, always open to chat about AI tools & workflows, design,
-        craft, building communities, product, motorcycles, shipping fast & more.
-      </p>
+      <div className={styles.aside}>
+        <p className={styles.today}>
+          Paris based, always open to chat about AI tools & workflows, design,
+          craft, building communities, product, motorcycles, shipping fast &
+          more.
+        </p>
+        <ul role="list" className={styles.elsewhere}>
+          {elsewhere.map((link) => (
+            <li key={link.label}>
+              <Link href={link.href}>{link.label}</Link>
+            </li>
+          ))}
+        </ul>
+      </div>
       <h2 className={styles.closing}>
         <Link href={paths.cal}>
-          <Title seat="i" swell={0.4}>
-            Get in touch
-          </Title>
+          <span data-riser className={styles.riser}>
+            <Title seat="i" swell={0.9}>
+              Get in touch
+            </Title>
+          </span>
         </Link>
       </h2>
-      <ul role="list" className={styles.elsewhere}>
-        {elsewhere.map((link) => (
-          <li key={link.label}>
-            <Link href={link.href}>{link.label}</Link>
-          </li>
-        ))}
-      </ul>
     </footer>
   );
 }

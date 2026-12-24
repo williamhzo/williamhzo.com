@@ -11,7 +11,7 @@ const acts = {
     ],
     timing: { duration: 640, delay: letter * 60 },
   }),
-  reach: () => ({
+  reach: (letter: number) => ({
     keyframes: [
       { transform: "none", easing: "cubic-bezier(0.3, 0, 0.2, 1)" },
       {
@@ -22,9 +22,9 @@ const acts = {
       { transform: "scale(1.03, 0.92)", offset: 0.62, easing: "ease-out" },
       { transform: "none" },
     ],
-    timing: { duration: 720 },
+    timing: { duration: 720, delay: letter * 35 },
   }),
-  dash: () => ({
+  dash: (letter: number) => ({
     keyframes: [
       { transform: "none", easing: "ease-out" },
       {
@@ -40,7 +40,7 @@ const acts = {
       { transform: "translateX(-0.03em) skewX(5deg)", offset: 0.82 },
       { transform: "none" },
     ],
-    timing: { duration: 760 },
+    timing: { duration: 760, delay: (4 - letter) * 22 },
   }),
 };
 
@@ -55,22 +55,15 @@ export function play(word: HTMLElement, delay = 0) {
   const spring = CSS.supports("animation-timing-function", SPRING)
     ? SPRING
     : "ease-out";
-  [...word.children].forEach((part, index) => {
-    const { keyframes, timing } = act(index, spring);
-    const start = "delay" in timing ? Number(timing.delay) : 0;
-    part.animate(keyframes, {
-      ...timing,
-      delay: delay + start,
-      fill: "backwards",
-    });
-  });
-}
-
-/** Once, as the page opens, the sentence builds up and then darts. "high" waits to be pointed at. */
-export function playInOrder(sentence: HTMLElement | null) {
-  const words =
-    sentence?.querySelectorAll<HTMLElement>(
-      "[data-act]:not([data-act='reach'])",
-    ) ?? [];
-  words.forEach((word, index) => play(word, 350 + index * 1250));
+  [...word.querySelectorAll("[data-letter] > span:first-child")].forEach(
+    (part, index) => {
+      const { keyframes, timing } = act(index, spring);
+      const start = "delay" in timing ? Number(timing.delay) : 0;
+      part.animate(keyframes, {
+        ...timing,
+        delay: delay + start,
+        fill: "backwards",
+      });
+    },
+  );
 }

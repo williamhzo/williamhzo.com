@@ -13,15 +13,13 @@ export type ProjectProps = {
   image: StaticImageData;
   ground: string;
   ink: string;
-  /** The letter the fish sits on. */
-  seat: string;
   /** The part of the picture that stays when it is cropped, and on phones. */
   focus: string;
   focusSmall: string;
+  /** The part that stays in a frame close to square. */
+  focusSquare: string;
   /** The shape of the picture on phones, where the usual one cuts through something. */
   ratioSmall?: string;
-  /** Another colour for the back of the fish, where its own would disappear. */
-  back?: string;
 };
 
 /** Each project gets a screen in a colour from the work itself. */
@@ -35,9 +33,9 @@ export const projects: ProjectProps[] = [
     image: maximals,
     ground: "#0e4f47",
     ink: "#f6e7d6",
-    seat: "i",
     focus: "35% 70%",
     focusSmall: "35% 50%",
+    focusSquare: "14% 50%",
   },
   {
     title: "Quartier",
@@ -48,9 +46,9 @@ export const projects: ProjectProps[] = [
     image: quartier,
     ground: "#a9cbff",
     ink: "#0b2a8f",
-    seat: "i",
     focus: "0 0",
     focusSmall: "100% 0",
+    focusSquare: "100% 0",
     ratioSmall: "11 / 10",
   },
   {
@@ -61,10 +59,9 @@ export const projects: ProjectProps[] = [
     image: shape,
     ground: "#ffd900",
     ink: "#17150f",
-    seat: "a",
     focus: "50% 0",
     focusSmall: "50% 0",
-    back: "#ff9a2b",
+    focusSquare: "50% 0",
   },
   {
     title: "Athena Research",
@@ -74,9 +71,9 @@ export const projects: ProjectProps[] = [
     image: athena,
     ground: "#d9d4ff",
     ink: "#3a2ec4",
-    seat: "e",
     focus: "0 0",
     focusSmall: "100% 50%",
+    focusSquare: "0 50%",
     ratioSmall: "24 / 25",
   },
 ];

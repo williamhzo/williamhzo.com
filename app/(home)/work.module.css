@@ -1,0 +1,269 @@
+.pinned {
+  position: relative;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  /* Reaches the bottom also when the toolbar of a phone gives way, without making the page longer */
+  margin-bottom: calc(100svh - 100lvh);
+  overflow: clip;
+}
+
+/* The header and the sentence stay behind what is seen through the eye */
+.stage > div {
+  isolation: isolate;
+}
+
+.through {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  clip-path: circle(0);
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  background: #17150f;
+  pointer-events: none;
+}
+
+.dive {
+  height: 170svh;
+  /* The stage is a screen tall and already counts for the first one */
+  margin-top: -100svh;
+}
+
+/* Three looks, then the last one until the stage has scrolled away */
+.looks {
+  height: 440svh;
+}
+
+.look {
+  display: block;
+  height: 90svh;
+  scroll-margin-top: -28svh;
+}
+
+.layers {
+  position: absolute;
+  inset: 0;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+.layer:not([data-shown]) {
+  opacity: 0;
+}
+
+.layer.layer:not([data-shown]),
+.layer.layer:not([data-shown]) * {
+  pointer-events: none;
+}
+
+.project {
+  height: 100lvh;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+.link {
+  display: grid;
+  grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr);
+  height: 100%;
+  gap: 0.75rem;
+  padding: 3.25rem var(--gutter) 0;
+  pointer-events: none;
+}
+
+.link > *:not(.title),
+.title > * {
+  pointer-events: auto;
+}
+
+.about {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.description {
+  max-width: 24ch;
+  font-size: var(--text);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
+
+.domain {
+  width: max-content;
+  padding-bottom: 0.75rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  transition: text-underline-offset 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-home]:not([data-on-fish]) .link:hover .domain {
+    text-underline-offset: 0.42em;
+  }
+}
+
+.picture {
+  display: block;
+  min-height: 0;
+  overflow: clip;
+}
+
+.picture img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: var(--focus);
+}
+
+@media (max-aspect-ratio: 1) and (min-width: 48rem) {
+  .picture {
+    align-self: end;
+    width: 100%;
+    max-height: 100%;
+    aspect-ratio: 5 / 4;
+  }
+  .picture img {
+    object-position: var(--focus-square);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .link {
+    padding-right: 0;
+  }
+  .picture {
+    align-self: end;
+    width: 100%;
+    max-height: 100%;
+    aspect-ratio: var(--ratio-small, 5 / 4);
+  }
+  .picture img {
+    object-position: var(--focus-small);
+  }
+}
+
+.project .link:focus-visible {
+  outline-offset: -10px;
+}
+
+/* On an upright screen the title stands up to fill what the picture leaves */
+@media (max-aspect-ratio: 7/5) {
+  .link {
+    grid-template-rows: minmax(min-content, 1fr) auto minmax(0, auto);
+  }
+  .title {
+    align-self: stretch;
+    display: grid;
+    align-items: end;
+  }
+  .title > * {
+    justify-self: start;
+    /* Lifted by as much as the tail of a "p" grows */
+    transform: translateY(calc((1 - var(--tall, 1)) * 0.11em))
+      scaleY(var(--tall, 1));
+    transform-origin: 0 100%;
+  }
+}
+
+@media (min-width: 32rem) and (min-aspect-ratio: 7/5) {
+  .link {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+    gap: min(1.25rem, 2.5svh) 2rem;
+    padding: min(3.25rem, 11svh) var(--gutter) 0;
+  }
+  .about {
+    align-self: end;
+    align-content: end;
+    padding-bottom: calc(var(--type) * 0.1);
+  }
+  .domain {
+    padding-bottom: 0;
+  }
+  .description {
+    max-width: 30ch;
+    font-size: clamp(1.125rem, 1.45vw, 1.875rem);
+  }
+  .picture {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Hardly any height: the picture needs it more than the text does */
+@media (max-height: 24rem) and (max-aspect-ratio: 7/5) {
+  .link {
+    gap: 0.5rem;
+    padding-top: 1.75rem;
+  }
+  .description {
+    font-size: 1rem;
+  }
+  .domain {
+    padding-bottom: 0.375rem;
+  }
+}
+
+/* The view flattens under the lids and springs back as they lift */
+.layer h2 {
+  transform: scaleY(calc(1 - 0.5 * var(--shut, 0)));
+  transform-origin: 0 100%;
+}
+
+/* The picture drifts a little, so that no scroll goes unanswered between two blinks */
+.layer .picture img {
+  height: 108%;
+  transform: translateY(calc(var(--drift, 0) * -7.4%))
+    scale(calc(1 + 0.09 * var(--shut, 0)));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    position: static;
+    height: auto;
+    margin: 0;
+  }
+  .through {
+    position: static;
+    clip-path: none;
+  }
+  .veil,
+  .dive {
+    display: none;
+  }
+  .looks {
+    position: absolute;
+    top: 100svh;
+    height: auto;
+  }
+  .look {
+    height: 100lvh;
+    scroll-margin: 0;
+  }
+  .layers,
+  .layer {
+    position: static;
+  }
+  .layer .picture img {
+    height: 100%;
+  }
+  .layer.layer:not([data-shown]) {
+    opacity: 1;
+  }
+  .layer.layer:not([data-shown]) * {
+    pointer-events: auto;
+  }
+}

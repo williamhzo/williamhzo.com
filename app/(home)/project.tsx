@@ -1,12 +1,11 @@
-"use client";
-
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import { Link } from "@/components/link";
-import styles from "./home.module.css";
+import home from "./home.module.css";
 import type { ProjectProps } from "./projects";
-import { Title } from "./title";
+import styles from "./work.module.css";
 
+/** The picture takes the width. Everything there is to read sits above it. */
 export function Project({
   title,
   description,
@@ -15,51 +14,42 @@ export function Project({
   image,
   ground,
   ink,
-  seat,
   focus,
   focusSmall,
+  focusSquare,
   ratioSmall,
-  back,
 }: ProjectProps) {
   return (
-    <>
-      <span />
-      <article
-        className={styles.project}
-        style={
-          {
-            "--ground": ground,
-            "--ink": ink,
-            "--focus": focus,
-            "--focus-small": focusSmall,
-            "--ratio-small": ratioSmall,
-          } as CSSProperties
-        }
-        // A project under the next one counts as on screen, so the keyboard needs help to bring it back.
-        onFocus={({ target, currentTarget }) => {
-          if (target.matches(":focus-visible"))
-            currentTarget.previousElementSibling?.scrollIntoView();
-        }}
-      >
-        <Link href={url} className={styles.projectLink}>
-          <h3 className={styles.title}>
-            <Title seat={seat} back={back}>
-              {title}
-            </Title>
-          </h3>
-          <div className={styles.about}>
-            <p>{description}</p>
-            <p className={styles.domain}>{domain}</p>
-          </div>
+    <article
+      className={styles.project}
+      style={
+        {
+          "--ground": ground,
+          "--ink": ink,
+          "--focus": focus,
+          "--focus-small": focusSmall,
+          "--focus-square": focusSquare,
+          "--ratio-small": ratioSmall,
+        } as CSSProperties
+      }
+    >
+      <Link href={url} className={styles.link}>
+        <h2 data-tall className={`${home.title} ${styles.title}`}>
+          <span className={home.lettering}>{title}</span>
+        </h2>
+        <div className={styles.about}>
+          <p className={styles.description}>{description}</p>
+          <p className={styles.domain}>{domain}</p>
+        </div>
+        <span className={styles.picture}>
           <Image
             src={image}
             alt=""
-            sizes="(min-width: 64rem) and (min-aspect-ratio: 7/5) 76vw, (min-width: 48rem) 100vw, 140vw"
+            sizes="(min-width: 48rem) 100vw, 140vw"
             loading="eager"
-            className={styles.picture}
           />
-        </Link>
-      </article>
-    </>
+        </span>
+      </Link>
+    </article>
   );
 }
