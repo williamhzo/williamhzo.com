@@ -111,8 +111,6 @@
   aspect-ratio: 16 / 10;
   outline: 2px solid var(--ink);
   outline-offset: -2px;
-  transform-origin: 100% 100%;
-  transition: transform 220ms var(--ease-out);
 }
 
 .picture img {
@@ -121,11 +119,12 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 220ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .real:hover .picture {
-    transform: scale(1.12);
+  .real:hover img {
+    transform: scale(1.08);
   }
   .hint:hover {
     background: var(--ink);
@@ -153,7 +152,7 @@
   }
   .facts {
     grid-area: 1 / 1;
-    padding-top: 3.25rem;
+    padding-top: 2.75rem;
   }
   .hint {
     grid-area: 1 / 1;
@@ -171,7 +170,7 @@
 }
 
 /* Hardly any height: what you can play with needs it more than the corners do */
-@media (max-height: 40rem) and (max-width: 47.99rem),
+@media (max-height: 49rem) and (max-width: 47.99rem),
   (max-height: 34rem) and (min-aspect-ratio: 1) {
   .project {
     --foot: 3rem;
@@ -181,7 +180,6 @@
   .description {
     font-size: 1.0625rem;
   }
-  .hint,
   .picture,
   .facts li:not(:last-child:has(a)) {
     display: none;
@@ -191,6 +189,35 @@
   }
   .real {
     width: auto;
+  }
+}
+
+@media (max-height: 49rem) and (max-width: 47.99rem) {
+  .project {
+    --foot: 6rem;
+  }
+  .hint {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+  .facts,
+  .real {
+    grid-row: 2;
+  }
+}
+
+/* No room for the button, but the keyboard still gets to it */
+@media (max-height: 36rem) and (max-width: 47.99rem),
+  (max-height: 34rem) and (min-aspect-ratio: 1) {
+  .project {
+    --foot: 3rem;
+  }
+  .hint {
+    position: absolute;
+    bottom: calc(100% + 0.75rem);
+  }
+  .hint:not(:focus-visible) {
+    clip-path: inset(50%);
+    pointer-events: none;
   }
 }
 
@@ -215,8 +242,14 @@
   }
 }
 
+@media (scripting: none) {
+  .hint {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .picture {
+  .picture img {
     transition: none;
   }
 }

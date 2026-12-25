@@ -92,7 +92,9 @@ export function Dial() {
         // Scrolling turns the knob too.
         offset += (drift - lastDrift) * 2.2;
         lastDrift = drift;
-        const pull = -pointer.dragX / (size * 2.4);
+        // The names stay under the hand.
+        const here = clamp(Math.floor(at), 0, last - 1);
+        const pull = -pointer.dragX / (centres[here + 1] - centres[here]);
         if (pointer.isDown) {
           isHeld = true;
           at += pull;

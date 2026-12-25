@@ -14,6 +14,8 @@
 .about .title {
   color: #ffc21a;
   font-size: calc(var(--type) * 2.2);
+  /* At this size the space before the letter shows */
+  margin-left: -0.042em;
 }
 
 .text {

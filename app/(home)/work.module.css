@@ -108,7 +108,8 @@
   transform-origin: 0 100%;
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* One project under the other, also for who has no scripts to pin them */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
   .stage {
     position: static;
     height: auto;

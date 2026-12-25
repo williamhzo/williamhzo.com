@@ -90,6 +90,7 @@ export function mountToy(
   }
 
   function onPointer(event: PointerEvent) {
+    if (!isShown()) return;
     const box = canvas.getBoundingClientRect();
     if (box.bottom < 0 || box.top > window.innerHeight) return;
     const x = event.clientX - box.left;

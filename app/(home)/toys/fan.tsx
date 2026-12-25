@@ -10,7 +10,7 @@ type Vec = [number, number, number];
 const INK = "#3a2ec4";
 const BLADES = 24;
 const HUB = 0.24;
-const TIP = 0.9;
+const TIP = 0.87;
 
 /** A point on a blade: `r` from hub to tip, `s` from its front edge to its back one. */
 function onBlade(angle: number, r: number, s: number): Vec {

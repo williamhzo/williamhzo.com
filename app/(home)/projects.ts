@@ -29,7 +29,6 @@ export type ProjectProps = {
   ground: string;
   ink: string;
   Toy: ComponentType;
-  /** What to do with it, for as long as nobody has. */
   /** On the button that plays the toy. */
   hint: string;
 };

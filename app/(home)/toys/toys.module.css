@@ -239,13 +239,13 @@
 }
 
 /* Some answers take two lines, and the map should not move for them */
-@media (min-height: 40.01rem) and (max-width: 47.99rem) {
+@media (min-height: 40rem) and (max-width: 47.99rem) {
   .sentence {
     min-height: 2em;
   }
 }
 
-@media (max-height: 40rem) and (max-width: 47.99rem) {
+@media (max-height: 49rem) and (max-width: 47.99rem) {
   .paris {
     gap: 0.5rem;
     padding: 0.5rem 0;

@@ -70,13 +70,13 @@ export function Tulip() {
       ({ ctx, width, height, isStacked, time, dt, drift, still, pointer }) => {
         const cell = clamp(Math.sqrt(width * height) / 74, 6.5, 15);
         const long = isStacked
-          ? Math.min(height * 0.64, width * 0.82)
+          ? Math.min(height * 0.6, width * 0.82)
           : width < 700
             ? height * 0.7
             : Math.min(height * 0.64, width * 0.4);
         const foot = {
           x: width * 0.47,
-          y: height * (isStacked ? 0.68 : width < 700 ? 0.74 : 0.8),
+          y: height * (isStacked ? 0.64 : width < 700 ? 0.74 : 0.8),
         };
         const ease = (speed: number) => (still ? 1 : 1 - Math.exp(-dt * speed));
 
@@ -155,7 +155,7 @@ export function Tulip() {
   }, []);
   return (
     <div className={`${styles.toy} ${styles.deep}`}>
-      <canvas ref={start} aria-hidden="true" />
+      <canvas ref={start} aria-hidden="true" className={styles.clickable} />
     </div>
   );
 }

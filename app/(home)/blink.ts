@@ -31,6 +31,11 @@ export function mountBlink(page: HTMLElement, canvas: HTMLCanvasElement) {
   const seatOf = createSeating(page, () => progress === 1);
 
   function show(next: number) {
+    // Tab carries on from the project on screen, not from the one a link led to before.
+    if (document.activeElement === layers[current]) {
+      layers[next].tabIndex = -1;
+      layers[next].focus({ preventScroll: true });
+    }
     current = next;
     layers.forEach((layer, at) =>
       layer.toggleAttribute("data-shown", at === next),

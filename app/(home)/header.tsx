@@ -10,8 +10,12 @@ import styles from "./home.module.css";
  */
 export function carryOn({ currentTarget }: MouseEvent<HTMLAnchorElement>) {
   const stop = currentTarget.hash.slice(1);
+  // The row of names has the same stop as the first project.
+  const pinned = currentTarget.closest("[data-index]")
+    ? `[data-project][data-stop="${stop}"]`
+    : `[data-stop="${stop}"]`;
   const place =
-    document.querySelector<HTMLElement>(`[data-stop="${stop}"]`) ??
+    document.querySelector<HTMLElement>(pinned) ??
     document.getElementById(stop);
   if (!place) return;
   place.tabIndex = -1;
