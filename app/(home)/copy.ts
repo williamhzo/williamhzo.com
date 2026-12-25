@@ -32,7 +32,7 @@ export const about = {
       company: "Capgemini",
       role: "Consultant",
       years: "2017 – 2019",
-      note: "Supply chain software for Airbus",
+      note: "Purchasing, then supply chain software for Airbus",
     },
   ],
 };

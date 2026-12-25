@@ -83,7 +83,7 @@ export const projects: ProjectProps[] = [
     years: "2026",
     facts: [
       "10 dimensions, from housing prices to nightlife",
-      "The ranking shifts for tourists, families or businesses",
+      "Tourists and families get different rankings",
       "Open data, open source, in French and English",
     ],
     source: { label: "Quartier on GitHub", url: paths.quartierRepo },
