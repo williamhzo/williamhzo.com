@@ -44,6 +44,7 @@ export function Dial() {
     let offset = 0;
     let lastDrift = 0;
     let isHeld = false;
+    let isTurned = false;
     let said = "";
 
     /** Every name as large as it can be and still fit the screen. */
@@ -102,9 +103,13 @@ export function Dial() {
           const goal = clamp(Math.round(offset), 0, last);
           offset = clamp(offset, -0.4, last + 0.4);
           if (pointer.isClicked) offset = goal === last ? 0 : goal + 1;
-          if (still) at = clamp(Math.round(offset), 0, last);
-          speed += ((goal - at) * 90 - speed * 15) * dt;
-          at += speed * dt;
+          if (still) {
+            at = clamp(Math.round(offset), 0, last);
+            speed = 0;
+          } else {
+            speed += ((goal - at) * 90 - speed * 15) * dt;
+            at += speed * dt;
+          }
         }
         at = clamp(at, -0.3, last + 0.3);
         const nearest = clamp(Math.round(at), 0, last);
@@ -159,10 +164,16 @@ export function Dial() {
         const { name, city, zone } = stations[nearest];
         // The time is only looked up when it can have changed.
         const now = detuned > 0.5 ? "" : `${nearest} ${Math.floor(time)}`;
-        if (label.current && spoken.current && now !== said) {
+        if (label.current && now !== said) {
           label.current.textContent = now && `${city}, ${timeIn(zone)}`;
-          if (now) spoken.current.textContent = name;
           said = now;
+        }
+        // Scrolling past should not read out every station.
+        isTurned ||= pointer.isDown || pointer.isClicked;
+        const isTuned = !pointer.isDown && nearest === Math.round(offset);
+        if (spoken.current && isTurned && isTuned && !detuned) {
+          spoken.current.textContent = name;
+          isTurned = false;
         }
       },
     );

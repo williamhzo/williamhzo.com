@@ -65,7 +65,8 @@
 
 .map {
   width: 65%;
-  max-height: 100%;
+  /* Above the button */
+  max-height: calc(100% - 3.25rem);
   margin-left: 17%;
   overflow: visible;
 }
@@ -99,14 +100,14 @@
 }
 
 .pointed path {
-  stroke: var(--ink);
-  stroke-width: 5;
+  stroke: #fff;
+  stroke-width: 7;
   transition: none;
 }
 
 @keyframes lift {
   to {
-    transform: scale(1.1);
+    transform: scale(1.06);
   }
 }
 
@@ -158,6 +159,13 @@
   outline-offset: 2px;
 }
 
+@media (max-width: 75rem) {
+  .map {
+    width: 60%;
+    margin-left: 22%;
+  }
+}
+
 @media (max-aspect-ratio: 1), (max-width: 47.99rem) {
   .toy,
   .paris {
@@ -193,6 +201,7 @@
     flex: 1;
     width: 100%;
     min-height: 0;
+    max-height: none;
     margin: 0;
   }
 }
@@ -221,6 +230,7 @@
     flex: 1;
     width: 100%;
     min-height: 0;
+    max-height: none;
     margin: 0;
   }
   .band {

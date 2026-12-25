@@ -32,13 +32,13 @@
 
 .head {
   grid-template-columns: minmax(0, 1fr) minmax(0, clamp(20rem, 27vw, 34rem));
-  align-items: end;
+  align-items: start;
 }
 
 .about {
   display: grid;
   gap: 0.5rem;
-  padding-bottom: calc(var(--type) * 0.1);
+  padding-top: calc(var(--type) * 0.14);
 }
 
 .description {
@@ -155,15 +155,18 @@
     grid-area: 1 / 1;
     padding-top: 3.25rem;
   }
-  .facts li:not(:first-child, :last-child:has(a)) {
-    display: none;
-  }
   .hint {
     grid-area: 1 / 1;
     place-self: start;
   }
   .real {
     grid-column: 2;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .facts li:not(:first-child, :last-child:has(a)) {
+    display: none;
   }
 }
 

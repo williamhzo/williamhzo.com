@@ -4,6 +4,8 @@ export type Frame = {
   ctx: CanvasRenderingContext2D;
   width: number;
   height: number;
+  /** The words are above and under the drawing instead of beside it. */
+  isStacked: boolean;
   /** Seconds. */
   time: number;
   dt: number;
@@ -37,6 +39,10 @@ export function mountToy(
   const layer = canvas.closest<HTMLElement>("[data-project]")!;
   const inside = layer.parentElement!;
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  // The same screens as in toys.module.css
+  const stacked = window.matchMedia(
+    "(max-aspect-ratio: 1), (max-width: 47.99rem) and (min-height: 34.01rem)",
+  );
   const cleanUp = new AbortController();
   const { signal } = cleanUp;
   const pointer = {
@@ -67,6 +73,7 @@ export function mountToy(
       ctx,
       width,
       height,
+      isStacked: stacked.matches,
       time: now / 1000,
       dt,
       drift: Number(layer.style.getPropertyValue("--drift")) || 0,
@@ -107,6 +114,7 @@ export function mountToy(
   canvas.addEventListener(
     "pointerdown",
     (event) => {
+      if (event.button) return;
       onPointer(event);
       pointer.isDown = true;
       dragged = 0;

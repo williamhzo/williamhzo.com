@@ -66,8 +66,21 @@ export function Paris() {
   const area = paris.areas.find(({ number }) => number === pointed) ?? best;
   const rank = area.ranks[person];
 
+  /** The button at the foot of the project goes down the ranking. */
+  function listen(toy: HTMLDivElement) {
+    const button = toy.closest("[data-project]")!.querySelector("[data-play]")!;
+    const goOn = () => {
+      const next = (rank % paris.areas.length) + 1;
+      setPointed(
+        paris.areas.find(({ ranks }) => ranks[person] === next)!.number,
+      );
+    };
+    button.addEventListener("click", goOn);
+    return () => button.removeEventListener("click", goOn);
+  }
+
   return (
-    <div className={styles.paris}>
+    <div ref={listen} className={styles.paris}>
       <div className={styles.verdict}>
         <div role="group" aria-label="Rank Paris for" className={styles.people}>
           {people.map((name, index) => (

@@ -9,11 +9,11 @@ const INK = "#17150f";
 
 /** How far a point is outside each shape. Below 0 is inside. */
 const shapes = [
-  (x: number, y: number) => Math.hypot(x, y) - 1,
   (x: number, y: number) => {
     const angle = Math.atan2(y, x);
     return Math.hypot(x, y) - 0.78 - Math.cos(angle * 6) * 0.24;
   },
+  (x: number, y: number) => Math.hypot(x, y) - 1,
   (x: number, y: number) => Math.max(Math.abs(x), Math.abs(y)) - 0.88,
   (x: number, y: number) =>
     Math.max(Math.abs(x) * 0.88 - (y + 1) * 0.475, y - 0.8),
@@ -32,7 +32,7 @@ export function Dots() {
     let chosen = 0;
     return mountToy(
       canvas,
-      ({ ctx, width, height, time, dt, drift, still, pointer }) => {
+      ({ ctx, width, height, isStacked, time, dt, drift, still, pointer }) => {
         const cell = clamp(Math.sqrt(width * height) / 44, 11, 24);
         const columns = Math.ceil(width / cell) + 1;
         const rows = Math.ceil(height / cell) + 1;
@@ -42,7 +42,7 @@ export function Dots() {
         }
         const { isClicked } = pointer;
         if (isClicked) chosen += 1;
-        const wanted = (chosen + Math.floor(drift * 2.99)) % shapes.length;
+        const wanted = (chosen + Math.floor(drift * 1.5)) % shapes.length;
         if (wanted !== to && since >= 1) {
           from = to;
           to = wanted;
@@ -53,12 +53,13 @@ export function Dots() {
         }
         since = still ? 1 : Math.min(1, since + dt / 0.9);
 
-        // Wide screens have words on the right.
-        const middle =
-          width > height
-            ? { x: width * 0.48, y: height * 0.57 }
-            : { x: width * 0.5, y: height * 0.54 };
-        const size = Math.min(height * 0.34, width * 0.42);
+        const middle = isStacked
+          ? { x: width * 0.5, y: height * 0.54 }
+          : { x: width * 0.48, y: height * 0.57 };
+        const size = Math.min(
+          height * 0.34,
+          width * (isStacked || width < 700 ? 0.42 : 0.215),
+        );
         const turn = still ? 0 : Math.sin(time * 0.5) * 0.09;
         const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
         const far = Math.hypot(width, height);

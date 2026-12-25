@@ -10,7 +10,7 @@ type Vec = [number, number, number];
 const INK = "#3a2ec4";
 const BLADES = 24;
 const HUB = 0.24;
-const TIP = 0.94;
+const TIP = 0.9;
 
 /** A point on a blade: `r` from hub to tip, `s` from its front edge to its back one. */
 function onBlade(angle: number, r: number, s: number): Vec {
@@ -43,12 +43,13 @@ export function Fan() {
     let labelWidth = 0;
     return mountToy(
       canvas,
-      ({ ctx, width, height, dt, drift, still, pointer }) => {
-        const isUpright = height > width;
-        const size = Math.min(height * (isUpright ? 0.35 : 0.38), width * 0.36);
+      ({ ctx, width, height, isStacked, dt, drift, still, pointer }) => {
+        const size = isStacked
+          ? Math.min(height * 0.33, width * 0.36)
+          : Math.min(height * 0.37, width * (width < 700 ? 0.36 : 0.23));
         const centre = {
-          x: width * (isUpright ? 0.51 : 0.53),
-          y: height * (isUpright ? 0.5 : 0.58),
+          x: width * (isStacked || width < 700 ? 0.51 : 0.52),
+          y: height * (isStacked ? 0.49 : 0.58),
         };
         const ease = (rate: number) => (still ? 1 : 1 - Math.exp(-dt * rate));
 

@@ -30,7 +30,8 @@ export type ProjectProps = {
   ink: string;
   Toy: ComponentType;
   /** What to do with it, for as long as nobody has. */
-  hint?: string;
+  /** On the button that plays the toy. */
+  hint: string;
 };
 
 /** Each project gets a screen in a colour from the work itself. */
@@ -94,6 +95,7 @@ export const projects: ProjectProps[] = [
     ground: "#a9cbff",
     ink: "#0b2a8f",
     Toy: Paris,
+    hint: "Next in line",
   },
   {
     title: "Shape",

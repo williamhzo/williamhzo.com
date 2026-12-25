@@ -62,20 +62,21 @@ export function Tulip() {
     let sway = 0;
     let swayVelocity = 0;
     let press = 0;
-    let isOpen = false;
+    /** Seconds it stays open after a tap. */
+    let open = 0;
     let lens = { x: 0, y: 0 };
     return mountToy(
       canvas,
-      ({ ctx, width, height, time, dt, drift, still, pointer }) => {
+      ({ ctx, width, height, isStacked, time, dt, drift, still, pointer }) => {
         const cell = clamp(Math.sqrt(width * height) / 74, 6.5, 15);
-        // Upright, the words are above and under it instead of beside it.
-        const isUpright = height > width;
-        const long = isUpright
-          ? Math.min(height * 0.66, width * 0.82)
-          : height * (width < 700 ? 0.7 : 0.64);
+        const long = isStacked
+          ? Math.min(height * 0.64, width * 0.82)
+          : width < 700
+            ? height * 0.7
+            : Math.min(height * 0.64, width * 0.4);
         const foot = {
           x: width * 0.47,
-          y: height * (width < 700 || isUpright ? 0.72 : 0.8),
+          y: height * (isStacked ? 0.68 : width < 700 ? 0.74 : 0.8),
         };
         const ease = (speed: number) => (still ? 1 : 1 - Math.exp(-dt * speed));
 
@@ -87,9 +88,13 @@ export function Tulip() {
                   (long * 0.8),
             )
           : 0;
-        if (pointer.isClicked) isOpen = !isOpen;
-        const goal = drift * 0.75 + Math.max(near, isOpen ? 1 : 0) * 0.8;
-        bloom = mix(bloom, clamp(goal, 0, isUpright ? 0.6 : 1.15), ease(5));
+        open = pointer.isClicked ? 2.4 : Math.max(0, open - dt);
+        const goal = drift * 0.75 + Math.max(near, open ? 1 : 0) * 0.8;
+        bloom = mix(
+          bloom,
+          clamp(goal, 0, isStacked || width < 700 ? 0.6 : 1.15),
+          ease(5),
+        );
         press = mix(press, pointer.isOver ? 1 : 0, ease(9));
         if (pointer.isOver) {
           const isFar = press < 0.1;
@@ -125,7 +130,7 @@ export function Tulip() {
               (y - foot.y) / long,
               bloom,
               turns,
-              !isUpright,
+              !isStacked,
             );
             if (!value) continue;
             const close =

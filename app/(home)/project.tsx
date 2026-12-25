@@ -46,11 +46,9 @@ export function Project({
             </li>
           )}
         </ul>
-        {hint && (
-          <button type="button" data-play className={styles.hint}>
-            {hint}
-          </button>
-        )}
+        <button type="button" data-play className={styles.hint}>
+          {hint}
+        </button>
         <Link href={url} className={styles.real}>
           <span className={styles.picture}>
             <Image src={image} alt={alt} sizes="24rem" loading="eager" />
