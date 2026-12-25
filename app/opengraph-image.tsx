@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { site } from "@/constants";
 
-export const alt = "William - Product Engineer";
+export const alt = `William. ${site.description}`;
 export const size = {
   width: 1200,
   height: 630,

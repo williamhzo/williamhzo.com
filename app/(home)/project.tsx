@@ -12,6 +12,7 @@ export function Project({
   url,
   domain,
   image,
+  alt,
   ground,
   ink,
   focus,
@@ -44,7 +45,7 @@ export function Project({
         <span className={styles.picture}>
           <Image
             src={image}
-            alt=""
+            alt={alt}
             sizes="(min-width: 48rem) 100vw, 140vw"
             loading="eager"
           />

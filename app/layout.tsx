@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "William - Product Engineer",
-  description: site.description,
+  title: { default: site.title, template: "%s · William" },
+  description: `${site.description} Recent work: Scenes, Klap, Quartier, Shape and Athena.`,
   alternates: {
     canonical: "/",
   },
