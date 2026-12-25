@@ -75,9 +75,11 @@
   padding: 1rem var(--gutter);
   font-weight: 500;
   letter-spacing: -0.01em;
+  pointer-events: none;
 }
 
 .index a {
+  pointer-events: auto;
   padding: 0.5rem 0;
   text-decoration: underline 2px transparent;
   text-underline-offset: 0.25em;

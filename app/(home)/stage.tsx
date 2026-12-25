@@ -5,6 +5,7 @@ import {
   useRef,
   useSyncExternalStore,
   type FocusEvent,
+  type MouseEvent,
   type ReactNode,
 } from "react";
 import { mountBlink } from "./blink";
@@ -23,6 +24,16 @@ function goToFocused({ target, currentTarget }: FocusEvent<HTMLElement>) {
   document.getElementById(stop)?.scrollIntoView();
   target.scrollIntoView({ block: "nearest" });
   currentTarget.dispatchEvent(new Event(SETTLE));
+}
+
+/**
+ * Going back to an address with a hash lands on what the hash names, wherever
+ * you were. Without it the browser goes back to where you left.
+ */
+function dropHash({ target }: MouseEvent<HTMLElement>) {
+  if (!window.location.hash || !(target as Element).closest("a")) return;
+  const { pathname, search } = window.location;
+  window.history.replaceState(window.history.state, "", pathname + search);
 }
 
 const CALM = "(prefers-reduced-motion: reduce)";
@@ -63,6 +74,7 @@ export function Stage({ children }: { children: ReactNode }) {
       data-home
       ref={start}
       onFocus={goToFocused}
+      onClickCapture={dropHash}
       className={`${condensed.variable} ${styles.page}`}
     >
       <canvas aria-hidden="true" className={styles.canvas} />

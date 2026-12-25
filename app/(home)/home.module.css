@@ -365,6 +365,9 @@
 }
 
 @media (max-aspect-ratio: 1) {
+  .contact {
+    height: min(100svh, 125vw);
+  }
   .page {
     --type: min(15.7vw, calc((100svh - 6rem) / 7.7));
   }

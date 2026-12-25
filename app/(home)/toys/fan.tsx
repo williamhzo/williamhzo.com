@@ -40,6 +40,7 @@ export function Fan() {
     let yaw = -0.5;
     let pitch = 0.1;
     let said = "";
+    let labelWidth = 0;
     return mountToy(
       canvas,
       ({ ctx, width, height, dt, drift, still, pointer }) => {
@@ -58,7 +59,8 @@ export function Fan() {
           speed = mix(speed, push / dt, 0.35);
         } else if (!pointer.isDown) {
           speed += (0.22 - speed) * ease(0.7);
-          spin += still ? 0 : speed * dt;
+          if (pointer.isClicked) speed += 7;
+          spin += still ? (pointer.isClicked ? 0.6 : 0) : speed * dt;
         } else speed *= 0.86;
         spin += (drift - lastDrift) * 2.6;
         lastDrift = drift;
@@ -231,11 +233,14 @@ export function Fan() {
             ? ""
             : `Blade ${String(held + 1).padStart(2, "0")} of ${BLADES}`;
         if (label.current) {
-          if (text !== said) label.current.textContent = text;
+          if (text !== said) {
+            label.current.textContent = text;
+            labelWidth = label.current.offsetWidth;
+          }
           said = text;
-          label.current.style.transform = `translate(${pointer.x + 18}px, ${pointer.y + 18}px)`;
+          const x = Math.min(pointer.x + 18, width - labelWidth - 8);
+          label.current.style.transform = `translate(${x}px, ${pointer.y + 18}px)`;
         }
-        return pointer.isDown;
       },
     );
   }, []);

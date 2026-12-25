@@ -123,12 +123,11 @@
   z-index: 1;
   display: grid;
   gap: 0.9rem;
-  width: min(19rem, 21vw);
   pointer-events: auto;
 }
 
 .sentence {
-  min-height: 2em;
+  max-width: min(19rem, 21vw);
   font-family: var(--font-condensed);
   font-size: clamp(1.75rem, 3.2vw, 4rem);
   line-height: 1;
@@ -139,6 +138,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
+  max-width: min(22rem, 23vw);
 }
 
 .people button {
@@ -184,10 +184,10 @@
   }
   .verdict {
     position: static;
-    width: auto;
   }
-  .sentence {
-    min-height: 0;
+  .sentence,
+  .people {
+    max-width: none;
   }
   .map {
     flex: 1;
@@ -212,10 +212,10 @@
   }
   .verdict {
     position: static;
-    width: auto;
   }
-  .sentence {
-    min-height: 0;
+  .sentence,
+  .people {
+    max-width: none;
   }
   .map {
     flex: 1;
@@ -225,6 +225,13 @@
   }
   .band {
     margin-block: 3rem 2rem;
+  }
+}
+
+/* Some answers take two lines, and the map should not move for them */
+@media (min-height: 40.01rem) and (max-width: 47.99rem) {
+  .sentence {
+    min-height: 2em;
   }
 }
 

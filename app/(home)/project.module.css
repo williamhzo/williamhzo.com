@@ -26,7 +26,7 @@
   pointer-events: none;
 }
 
-.foot a {
+.foot :is(a, button) {
   pointer-events: auto;
 }
 
@@ -71,12 +71,24 @@
 }
 
 .hint {
+  padding: 0.35em 0.75em;
+  border: 2px solid var(--ink);
+  background: var(--ground);
   font-weight: 500;
-  transition: opacity 200ms ease-out;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
 }
 
-[data-played] .hint {
-  opacity: 0;
+.hint:active {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.hint:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .real {
@@ -115,6 +127,10 @@
   .real:hover .picture {
     transform: scale(1.12);
   }
+  .hint:hover {
+    background: var(--ink);
+    color: var(--ground);
+  }
 }
 
 @media (max-aspect-ratio: 1), (max-width: 47.99rem) {
@@ -137,14 +153,14 @@
   }
   .facts {
     grid-area: 1 / 1;
-    padding-top: 2.5rem;
+    padding-top: 3.25rem;
   }
   .facts li:not(:first-child, :last-child:has(a)) {
     display: none;
   }
   .hint {
     grid-area: 1 / 1;
-    align-self: start;
+    place-self: start;
   }
   .real {
     grid-column: 2;

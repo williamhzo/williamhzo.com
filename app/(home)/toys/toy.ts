@@ -18,9 +18,7 @@ export type Frame = {
     isDown: boolean;
     /** Moved since the last frame, while held down. */
     dragX: number;
-    /** Moved since this project came on. */
-    hasMoved: boolean;
-    /** Clicked or tapped since the last frame. */
+    /** Clicked or tapped since the last frame, or asked to play with the button. */
     isClicked: boolean;
   };
 };
@@ -30,13 +28,10 @@ export const smooth = (t: number) => {
   return k * k * (3 - 2 * k);
 };
 
-/**
- * Runs a drawing on a canvas for as long as its project is on screen. `draw`
- * returns whether someone is playing with it, which puts the hint away.
- */
+/** Runs a drawing on a canvas for as long as its project is on screen. */
 export function mountToy(
   canvas: HTMLCanvasElement,
-  draw: (frame: Frame) => boolean,
+  draw: (frame: Frame) => void,
 ) {
   const ctx = canvas.getContext("2d")!;
   const layer = canvas.closest<HTMLElement>("[data-project]")!;
@@ -50,13 +45,14 @@ export function mountToy(
     isOver: false,
     isDown: false,
     dragX: 0,
-    hasMoved: false,
     isClicked: false,
   };
   let width = 0;
   let height = 0;
   let frame = 0;
   let last = 0;
+  /** How far the pointer went while held down: letting go after a drag is not a click. */
+  let dragged = 0;
 
   const isShown = () =>
     calm.matches ||
@@ -67,7 +63,7 @@ export function mountToy(
     const dt = clamp((now - last) / 1000, 0.001, 1 / 24);
     last = now;
     ctx.clearRect(0, 0, width, height);
-    const isPlayed = draw({
+    draw({
       ctx,
       width,
       height,
@@ -77,7 +73,6 @@ export function mountToy(
       still: calm.matches,
       pointer,
     });
-    if (isPlayed) layer.setAttribute("data-played", "");
     pointer.dragX = 0;
     pointer.isClicked = false;
     if (!calm.matches) wake();
@@ -89,12 +84,15 @@ export function mountToy(
 
   function onPointer(event: PointerEvent) {
     const box = canvas.getBoundingClientRect();
+    if (box.bottom < 0 || box.top > window.innerHeight) return;
     const x = event.clientX - box.left;
     const y = event.clientY - box.top;
-    if (pointer.isDown) pointer.dragX += x - pointer.x;
+    if (pointer.isDown) {
+      pointer.dragX += x - pointer.x;
+      dragged += Math.abs(x - pointer.x);
+    }
     pointer.x = x;
     pointer.y = y;
-    pointer.hasMoved = true;
     pointer.isOver =
       pointer.isDown ||
       (event.pointerType === "mouse" &&
@@ -111,6 +109,7 @@ export function mountToy(
     (event) => {
       onPointer(event);
       pointer.isDown = true;
+      dragged = 0;
       pointer.isOver = true;
       if (event.pointerType === "mouse")
         canvas.setPointerCapture(event.pointerId);
@@ -127,14 +126,14 @@ export function mountToy(
       },
       { signal },
     );
-  canvas.addEventListener(
-    "click",
-    () => {
-      pointer.isClicked = true;
-      wake();
-    },
-    { signal },
-  );
+  const play = () => {
+    pointer.isClicked = true;
+    wake();
+  };
+  canvas.addEventListener("click", () => dragged < 8 && play(), { signal });
+  layer
+    .querySelector("[data-play]")
+    ?.addEventListener("click", play, { signal });
 
   const sizing = new ResizeObserver(() => {
     const ratio = Math.min(window.devicePixelRatio, 2);
@@ -145,10 +144,7 @@ export function mountToy(
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     wake();
   });
-  const watching = new MutationObserver(() => {
-    if (!isShown()) pointer.hasMoved = false;
-    wake();
-  });
+  const watching = new MutationObserver(wake);
   watching.observe(layer, { attributeFilter: ["data-shown"] });
   watching.observe(inside, { attributeFilter: ["data-seen"] });
   document.fonts.ready.then(() => !signal.aborted && sizing.observe(canvas));

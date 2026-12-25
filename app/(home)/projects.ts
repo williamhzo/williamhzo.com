@@ -53,7 +53,7 @@ export const projects: ProjectProps[] = [
     ground: "#ea1aff",
     ink: "#0d0d0f",
     Toy: Dial,
-    hint: "Drag to tune in",
+    hint: "Turn the dial",
   },
   {
     title: "Klap",
@@ -114,7 +114,7 @@ export const projects: ProjectProps[] = [
     ground: "#ffd900",
     ink: "#17150f",
     Toy: Dots,
-    hint: "Poke it for more",
+    hint: "Give it a poke",
   },
   {
     title: "Athena",
@@ -133,6 +133,6 @@ export const projects: ProjectProps[] = [
     ground: "#d9d4ff",
     ink: "#3a2ec4",
     Toy: Fan,
-    hint: "Drag to spin it",
+    hint: "Give it a spin",
   },
 ];

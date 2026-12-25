@@ -10,13 +10,13 @@ const INK = "#17150f";
 /** How far a point is outside each shape. Below 0 is inside. */
 const shapes = [
   (x: number, y: number) => Math.hypot(x, y) - 1,
-  (x: number, y: number) => Math.max(Math.abs(x), Math.abs(y)) - 0.88,
-  (x: number, y: number) =>
-    Math.max(Math.abs(x) * 0.88 - (y + 1) * 0.475, y - 0.8),
   (x: number, y: number) => {
     const angle = Math.atan2(y, x);
     return Math.hypot(x, y) - 0.78 - Math.cos(angle * 6) * 0.24;
   },
+  (x: number, y: number) => Math.max(Math.abs(x), Math.abs(y)) - 0.88,
+  (x: number, y: number) =>
+    Math.max(Math.abs(x) * 0.88 - (y + 1) * 0.475, y - 0.8),
 ];
 
 /** A sheet of dots that take turns being a shape, and get out of the way of your hand. */
@@ -53,7 +53,11 @@ export function Dots() {
         }
         since = still ? 1 : Math.min(1, since + dt / 0.9);
 
-        const middle = { x: width * 0.5, y: height * 0.54 };
+        // Wide screens have words on the right.
+        const middle =
+          width > height
+            ? { x: width * 0.48, y: height * 0.57 }
+            : { x: width * 0.5, y: height * 0.54 };
         const size = Math.min(height * 0.34, width * 0.42);
         const turn = still ? 0 : Math.sin(time * 0.5) * 0.09;
         const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
@@ -75,7 +79,7 @@ export function Dots() {
             const inside = mix(shapes[from](x, y), shapes[to](x, y), changed);
             const crest = Math.sin(clamp(changed, 0, 1) * Math.PI);
             const full = smooth(0.5 - inside * 2.6);
-            const near = smooth(1.9 - Math.hypot(u, v));
+            const near = smooth(1.7 - Math.hypot(u, v));
             const radius =
               cell *
               (mix(0.08 * near, 0.56, full) +
@@ -111,7 +115,6 @@ export function Dots() {
           }
         ctx.fillStyle = INK;
         ctx.fill(path);
-        return isClicked;
       },
     );
   }, []);

@@ -47,9 +47,9 @@ export function Project({
           )}
         </ul>
         {hint && (
-          <p aria-hidden="true" className={styles.hint}>
+          <button type="button" data-play className={styles.hint}>
             {hint}
-          </p>
+          </button>
         )}
         <Link href={url} className={styles.real}>
           <span className={styles.picture}>

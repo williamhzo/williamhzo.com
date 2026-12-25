@@ -33,6 +33,7 @@ const timeIn = (timeZone: string) =>
 /** A radio dial. Names break up into static between two stations. */
 export function Dial() {
   const label = useRef<HTMLParagraphElement>(null);
+  const spoken = useRef<HTMLParagraphElement>(null);
   const start = useCallback((canvas: HTMLCanvasElement | null) => {
     if (!canvas) return;
     const family = getComputedStyle(canvas).fontFamily;
@@ -100,7 +101,8 @@ export function Dial() {
           isHeld = false;
           const goal = clamp(Math.round(offset), 0, last);
           offset = clamp(offset, -0.4, last + 0.4);
-          if (still) at = goal;
+          if (pointer.isClicked) offset = goal === last ? 0 : goal + 1;
+          if (still) at = clamp(Math.round(offset), 0, last);
           speed += ((goal - at) * 90 - speed * 15) * dt;
           at += speed * dt;
         }
@@ -154,21 +156,22 @@ export function Dial() {
           ctx.fillRect(shift + id * step - 1, scale - long, 2, long);
         }
 
-        const { city, zone } = stations[nearest];
+        const { name, city, zone } = stations[nearest];
         // The time is only looked up when it can have changed.
         const now = detuned > 0.5 ? "" : `${nearest} ${Math.floor(time)}`;
-        if (label.current && now !== said) {
+        if (label.current && spoken.current && now !== said) {
           label.current.textContent = now && `${city}, ${timeIn(zone)}`;
+          if (now) spoken.current.textContent = name;
           said = now;
         }
-        return pointer.isDown;
       },
     );
   }, []);
   return (
     <div className={`${styles.toy} ${styles.band}`}>
       <canvas ref={start} aria-hidden="true" className={styles.draggable} />
-      <p ref={label} aria-hidden="true" className={styles.onAir} />
+      <p ref={spoken} aria-live="polite" className="sr-only" />
+      <p ref={label} className={styles.onAir} />
     </div>
   );
 }

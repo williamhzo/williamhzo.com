@@ -15,9 +15,9 @@ const ordinal = (number: number) =>
         ? "3rd"
         : `${number}th`;
 
-const blues = ["#0b2a8f", "#1d4ae0", "#5b95fb", "#d6e6ff"];
+const blues = ["#0b2a8f", "#1f4fe3", "#5c93fa", "#82aeff"];
 
-/** Darker ranks higher. */
+/** Darker ranks higher. The last one still stands out from the page. */
 function blueAt(place: number) {
   const at = ((place - 1) / 19) * (blues.length - 1);
   const index = Math.min(blues.length - 2, Math.floor(at));
@@ -50,7 +50,7 @@ function District({
         x={x}
         y={y + size * 0.36}
         fontSize={size}
-        fill={place < 12 ? "#fff" : "#0b2a8f"}
+        fill={place < 12 ? "#fff" : "#061a5e"}
       >
         {number}
       </text>
@@ -69,12 +69,6 @@ export function Paris() {
   return (
     <div className={styles.paris}>
       <div className={styles.verdict}>
-        <p aria-live="polite" className={styles.sentence}>
-          For a {people[person]},{" "}
-          {rank === 1
-            ? `it’s the ${ordinal(area.number)}.`
-            : `the ${ordinal(area.number)} comes ${ordinal(rank)}.`}
-        </p>
         <div role="group" aria-label="Rank Paris for" className={styles.people}>
           {people.map((name, index) => (
             <button
@@ -90,6 +84,12 @@ export function Paris() {
             </button>
           ))}
         </div>
+        <p aria-live="polite" className={styles.sentence}>
+          For a {people[person]},{" "}
+          {rank === 1
+            ? `it’s the ${ordinal(area.number)}.`
+            : `the ${ordinal(area.number)} comes ${ordinal(rank)}.`}
+        </p>
         <ol className="sr-only">
           {[...paris.areas]
             .sort((a, b) => a.ranks[person] - b.ranks[person])

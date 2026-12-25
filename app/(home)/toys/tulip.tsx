@@ -62,18 +62,20 @@ export function Tulip() {
     let sway = 0;
     let swayVelocity = 0;
     let press = 0;
+    let isOpen = false;
     let lens = { x: 0, y: 0 };
     return mountToy(
       canvas,
       ({ ctx, width, height, time, dt, drift, still, pointer }) => {
         const cell = clamp(Math.sqrt(width * height) / 74, 6.5, 15);
-        const long = Math.min(
-          height * (width < 700 ? 0.7 : 0.64),
-          width * 0.95,
-        );
+        // Upright, the words are above and under it instead of beside it.
+        const isUpright = height > width;
+        const long = isUpright
+          ? Math.min(height * 0.66, width * 0.82)
+          : height * (width < 700 ? 0.7 : 0.64);
         const foot = {
-          x: width * (width < 700 ? 0.49 : 0.47),
-          y: height * (width < 700 ? 0.74 : 0.8),
+          x: width * 0.47,
+          y: height * (width < 700 || isUpright ? 0.72 : 0.8),
         };
         const ease = (speed: number) => (still ? 1 : 1 - Math.exp(-dt * speed));
 
@@ -85,7 +87,9 @@ export function Tulip() {
                   (long * 0.8),
             )
           : 0;
-        bloom = mix(bloom, clamp(drift * 0.75 + near * 0.8, 0, 1.15), ease(5));
+        if (pointer.isClicked) isOpen = !isOpen;
+        const goal = drift * 0.75 + Math.max(near, isOpen ? 1 : 0) * 0.8;
+        bloom = mix(bloom, clamp(goal, 0, isUpright ? 0.6 : 1.15), ease(5));
         press = mix(press, pointer.isOver ? 1 : 0, ease(9));
         if (pointer.isOver) {
           const isFar = press < 0.1;
@@ -107,8 +111,6 @@ export function Tulip() {
           const angle = lean * mix(0.34, 1.35, bloom) + sway;
           return { cos: Math.cos(angle), sin: Math.sin(angle) };
         });
-        // On an upright screen the leaf would grow behind the link.
-        const hasLeaf = width > height;
         const reach = cell * 9;
         const dark = new Path2D();
         const light = new Path2D();
@@ -123,21 +125,19 @@ export function Tulip() {
               (y - foot.y) / long,
               bloom,
               turns,
-              hasLeaf,
+              !isUpright,
             );
+            if (!value) continue;
             const close =
               press *
               Math.exp(-(((x - lens.x) ** 2 + (y - lens.y) ** 2) / reach ** 2));
-            // The paper has a grain that only shows under the pointer.
-            const amount = value || -close * 0.3;
             const radius =
               cell *
               0.6 *
-              Math.sqrt(clamp(Math.abs(amount), 0, 1)) *
-              (1 + close * 0.55) *
-              (value ? 1 : 0.42);
+              Math.sqrt(clamp(Math.abs(value), 0, 1)) *
+              (1 + close * 0.55);
             if (radius < 0.4) continue;
-            const path = amount > 0 ? light : dark;
+            const path = value > 0 ? light : dark;
             path.moveTo(x + radius, y);
             path.arc(x, y, radius, 0, Math.PI * 2);
           }
@@ -145,7 +145,6 @@ export function Tulip() {
         ctx.fill(dark);
         ctx.fillStyle = LIGHT;
         ctx.fill(light);
-        return near > 0.5 && pointer.hasMoved;
       },
     );
   }, []);
