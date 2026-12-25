@@ -207,10 +207,14 @@
 }
 
 @media (max-height: 34rem) and (min-aspect-ratio: 1) {
+  .sentence {
+    font-size: min(1.75rem, 2.9vw);
+  }
   .toy,
   .paris {
     position: absolute;
-    inset: 0 0 0 46vw;
+    /* Clear of the names of the other projects */
+    inset: 0 0 0 max(46vw, 22rem);
     margin: 0;
   }
   .paris {
@@ -246,7 +250,7 @@
 }
 
 /* No height for two lines: the longest one just fits */
-@media (max-height: 39.99rem) and (max-width: 47.99rem) {
+@media (max-height: 39.99rem) and (max-aspect-ratio: 1) {
   .sentence {
     font-size: min(1.75rem, 5.7vw);
   }

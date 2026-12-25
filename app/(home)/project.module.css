@@ -134,7 +134,7 @@
 
 @media (max-aspect-ratio: 1), (max-width: 47.99rem) {
   .project {
-    --picture: 42vw;
+    --picture: min(42vw, 17.5rem);
   }
   .project .title {
     font-size: min(24vw, 13svh);
@@ -152,7 +152,7 @@
   }
   .facts {
     grid-area: 1 / 1;
-    padding-top: 2.75rem;
+    padding-top: 2.5rem;
   }
   .hint {
     grid-area: 1 / 1;

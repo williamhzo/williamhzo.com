@@ -367,7 +367,7 @@
 
 @media (max-aspect-ratio: 1) {
   .contact {
-    height: min(100svh, 125vw);
+    height: min(100svh, 105vw);
   }
   .page {
     --type: min(
@@ -413,6 +413,9 @@
     grid-area: auto;
     font-size: 0.875rem;
     text-align: left;
+  }
+  .contact {
+    height: min(100svh, 125vw);
   }
   .aside {
     flex-direction: column;

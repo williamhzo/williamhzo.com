@@ -129,7 +129,8 @@ export function mountToy(
   for (const type of ["pointerup", "pointercancel"] as const)
     window.addEventListener(
       type,
-      ({ pointerType }) => {
+      ({ pointerType, isPrimary }) => {
+        if (!isPrimary) return;
         pointer.isDown = false;
         if (pointerType !== "mouse") pointer.isOver = false;
         wake();
