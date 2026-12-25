@@ -754,9 +754,11 @@ export function mountEngine(
     wasGone = isGone;
 
     if (still) return isScrolling || now < heldUntil + 400;
+    // Nobody sees it breathe when its title is off screen.
+    const isUnseen = isAway || (landed && !zoom && !dirty.length);
     let isMoving =
       isScrolling ||
-      !isAway ||
+      !isUnseen ||
       !!paintOver ||
       !!leaving ||
       Math.abs(velocity) > 0.01;
@@ -777,8 +779,8 @@ export function mountEngine(
         ratio,
         rect.left,
       );
-      // Letters around a fish never rest, but nobody sees these while it is away.
-      isMoving ||= !one.isResting && !(isHere && isAway);
+      // Letters around a fish never rest.
+      isMoving ||= !one.isResting && !(isHere && isUnseen);
     }
     return isMoving;
   }

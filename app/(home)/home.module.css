@@ -208,7 +208,7 @@
   border-top: 2px solid var(--blue);
 }
 
-.writing li:last-child .post {
+.posts li:last-child .post {
   border-bottom: 2px solid var(--blue);
 }
 
@@ -289,23 +289,36 @@
 }
 
 .today {
-  max-width: 30ch;
+  /* Clear of the fish on its way down */
+  max-width: min(30ch, 28vw);
   font-size: clamp(1.375rem, 2.1vw, 2.5rem);
   line-height: 1.18;
   letter-spacing: -0.025em;
   text-wrap: pretty;
 }
 
+.colophon {
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+
+.colophon a {
+  font-weight: 500;
+  text-decoration: underline 2px;
+  text-underline-offset: 0.25em;
+}
+
 .elsewhere {
   display: flex;
   height: max-content;
-  margin: -0.5rem -0.75rem;
+  --space: min(0.75rem, 3vw);
+  margin: -0.5rem calc(-1 * var(--space));
   font-weight: 500;
 }
 
 .elsewhere a {
   display: block;
-  padding: 0.5rem 0.75rem;
+  padding: 0.5rem var(--space);
 }
 
 /* Where the fish waits after the writing, straight above the "i" it drops to */
@@ -353,8 +366,14 @@
 }
 
 @media (max-aspect-ratio: 1) {
+  .contact {
+    height: min(100svh, 105vw);
+  }
   .page {
-    --type: min(15.7vw, calc((100svh - 6rem) / 7.7));
+    --type: min(
+      calc((100vw - 2 * var(--gutter)) * 0.1745),
+      calc((100svh - 6rem) / 7.7)
+    );
   }
   .sentence {
     min-height: calc(100svh - 4.5rem);
@@ -395,11 +414,32 @@
     font-size: 0.875rem;
     text-align: left;
   }
+  .contact {
+    height: min(100svh, 125vw);
+  }
   .aside {
     flex-direction: column;
   }
+  .today {
+    max-width: 30ch;
+  }
   .elsewhere {
     font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 24rem) {
+  .header {
+    font-size: 0.9375rem;
+  }
+  .nav {
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 21rem) {
+  .nav a[href="#writing"] {
+    display: none;
   }
 }
 
@@ -432,6 +472,13 @@
   .closing .stool .seat {
     width: 0.9em;
     margin-left: -0.45em;
+  }
+}
+
+/* No fish without scripts */
+@media (scripting: none) {
+  .gap {
+    width: 0.24em;
   }
 }
 

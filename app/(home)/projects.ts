@@ -1,3 +1,4 @@
+import type { ComponentType } from "react";
 import type { StaticImageData } from "next/image";
 import { paths } from "@/constants";
 import athena from "@/public/work/athena.webp";
@@ -5,6 +6,11 @@ import klap from "@/public/work/klap.webp";
 import quartier from "@/public/work/quartier.webp";
 import scenes from "@/public/work/scenes.webp";
 import shape from "@/public/work/shape.webp";
+import { Dial } from "./toys/dial";
+import { Dots } from "./toys/dots";
+import { Fan } from "./toys/fan";
+import { Paris } from "./toys/paris";
+import { Tulip } from "./toys/tulip";
 
 export type ProjectProps = {
   title: string;
@@ -22,13 +28,9 @@ export type ProjectProps = {
   alt: string;
   ground: string;
   ink: string;
-  /** The part of the picture that stays when it is cropped, and on phones. */
-  focus: string;
-  focusSmall: string;
-  /** The part that stays in a frame close to square. */
-  focusSquare: string;
-  /** The shape of the picture on phones, where the usual one cuts through something. */
-  ratioSmall?: string;
+  Toy: ComponentType;
+  /** On the button that plays the toy. */
+  hint: string;
 };
 
 /** Each project gets a screen in a colour from the work itself. */
@@ -50,9 +52,8 @@ export const projects: ProjectProps[] = [
     alt: "The Scenes homepage: a row of radio stations, each with a play button, and the live player below",
     ground: "#ea1aff",
     ink: "#0d0d0f",
-    focus: "50% 0",
-    focusSmall: "0 0",
-    focusSquare: "0 0",
+    Toy: Dial,
+    hint: "Turn the dial",
   },
   {
     title: "Klap",
@@ -71,9 +72,8 @@ export const projects: ProjectProps[] = [
     alt: "The Klap homepage: “Your unfair advantage” over a close-up of a red tulip",
     ground: "#ff5b52",
     ink: "#2b0a0c",
-    focus: "50% 0",
-    focusSmall: "0 0",
-    focusSquare: "0 0",
+    Toy: Tulip,
+    hint: "Get closer",
   },
   {
     title: "Quartier",
@@ -93,10 +93,8 @@ export const projects: ProjectProps[] = [
     alt: "Quartier’s map of Paris, with the 20 arrondissements shaded by score",
     ground: "#a9cbff",
     ink: "#0b2a8f",
-    focus: "0 0",
-    focusSmall: "100% 0",
-    focusSquare: "100% 0",
-    ratioSmall: "11 / 10",
+    Toy: Paris,
+    hint: "Next in line",
   },
   {
     title: "Shape",
@@ -116,9 +114,8 @@ export const projects: ProjectProps[] = [
     alt: "The Shape homepage: “The network for onchain objects”",
     ground: "#ffd900",
     ink: "#17150f",
-    focus: "50% 0",
-    focusSmall: "50% 0",
-    focusSquare: "50% 0",
+    Toy: Dots,
+    hint: "Give it a poke",
   },
   {
     title: "Athena",
@@ -136,9 +133,7 @@ export const projects: ProjectProps[] = [
     alt: "An earlier Athena homepage: “Keep aviation moving” beside a wireframe jet engine",
     ground: "#d9d4ff",
     ink: "#3a2ec4",
-    focus: "0 0",
-    focusSmall: "100% 50%",
-    focusSquare: "0 50%",
-    ratioSmall: "24 / 25",
+    Toy: Fan,
+    hint: "Give it a spin",
   },
 ];

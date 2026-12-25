@@ -1,0 +1,266 @@
+.project {
+  --picture: clamp(11rem, 17vw, 21rem);
+  --foot: calc(var(--picture) * 0.625 + 2rem + var(--gutter));
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100lvh;
+  padding: 4rem var(--gutter) calc(var(--gutter) + 100lvh - 100svh);
+  overflow: clip;
+  background: var(--ground);
+  color: var(--ink);
+  font-size: clamp(1rem, 1.1vw, 1.375rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+/* What there is to read lies over the toy, but only takes the pointer where there is something to click or select */
+.head,
+.foot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1rem 2rem;
+  pointer-events: none;
+}
+
+.about p,
+.facts li,
+.foot :is(a, button) {
+  pointer-events: auto;
+}
+
+.head {
+  grid-template-columns: minmax(0, 1fr) minmax(0, clamp(20rem, 27vw, 34rem));
+  align-items: start;
+}
+
+.about {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: calc(var(--type) * 0.14);
+}
+
+.description {
+  font-size: clamp(1.125rem, 1.4vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+.foot {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: end;
+}
+
+.facts {
+  max-width: 30ch;
+  text-wrap: pretty;
+}
+
+.facts li + li {
+  margin-top: 0.4em;
+}
+
+.facts a,
+.real {
+  font-weight: 500;
+  text-decoration: underline 2px;
+  text-underline-offset: 0.25em;
+}
+
+.hint {
+  padding: 0.35em 0.75em;
+  border: 2px solid var(--ink);
+  background: var(--ground);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+
+.hint:active {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.hint:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.real {
+  grid-column: 3;
+  justify-self: end;
+  display: grid;
+  gap: 0.6rem;
+  width: var(--picture);
+}
+
+.domain {
+  width: max-content;
+  padding: 0 0.3em 0 0;
+  background: var(--ground);
+}
+
+.picture {
+  display: block;
+  overflow: clip;
+  aspect-ratio: 16 / 10;
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.picture img {
+  position: relative;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 220ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .real:hover img {
+    transform: scale(1.08);
+  }
+  .hint:hover {
+    background: var(--ink);
+    color: var(--ground);
+  }
+}
+
+@media (max-aspect-ratio: 1), (max-width: 47.99rem) {
+  .project {
+    --picture: min(42vw, 17.5rem);
+  }
+  .project .title {
+    font-size: min(24vw, 13svh);
+  }
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+  .about {
+    max-width: 34rem;
+    padding: 0;
+  }
+  .description {
+    font-size: clamp(1.125rem, 2.9vw, 1.875rem);
+  }
+  .foot {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .facts {
+    grid-area: 1 / 1;
+    padding-top: 3rem;
+  }
+  .hint {
+    grid-area: 1 / 1;
+    place-self: start;
+  }
+  .real {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .facts {
+    text-wrap: balance;
+  }
+  .facts li:not(:first-child, :last-child:has(a)) {
+    display: none;
+  }
+}
+
+/* Hardly any height: what you can play with needs it more than the corners do */
+@media (max-height: 49rem) and (max-width: 47.99rem),
+  (max-height: 34rem) and (min-aspect-ratio: 1) {
+  .project {
+    --foot: 3rem;
+    padding-top: 3.25rem;
+    font-size: 0.9375rem;
+  }
+  .description {
+    font-size: 1.0625rem;
+  }
+  .picture,
+  .facts li:not(:last-child:has(a)) {
+    display: none;
+  }
+  .facts {
+    padding: 0;
+  }
+  .real {
+    width: auto;
+  }
+}
+
+@media (max-height: 49rem) and (max-width: 47.99rem) {
+  .project {
+    --foot: 6rem;
+  }
+  .hint {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+  .facts {
+    grid-area: 2 / 2;
+  }
+  .real {
+    grid-area: 2 / 1;
+    justify-self: start;
+  }
+}
+
+/* No room for the button, but the keyboard still gets to it */
+@media (max-height: 36rem) and (max-width: 47.99rem),
+  (max-height: 34rem) and (min-aspect-ratio: 1) {
+  .project {
+    --foot: 3.75rem;
+  }
+  .hint {
+    position: absolute;
+    bottom: calc(100% + 0.75rem);
+  }
+  .hint:not(:focus-visible) {
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+}
+
+@media (max-height: 34rem) and (min-aspect-ratio: 1) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    width: 38vw;
+  }
+  .project .title {
+    font-size: 20svh;
+  }
+  .foot {
+    grid-template-columns: auto minmax(0, 1fr);
+    width: max(42vw, 20rem);
+  }
+  .facts {
+    grid-area: 1 / 2;
+  }
+  .real {
+    grid-area: 1 / 1;
+  }
+}
+
+@media (scripting: none) {
+  .hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picture img {
+    transition: none;
+  }
+}

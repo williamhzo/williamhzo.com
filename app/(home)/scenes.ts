@@ -12,26 +12,12 @@ export function rise(page: HTMLElement, height: number, still: boolean) {
   const em = Number.parseFloat(getComputedStyle(riser).fontSize);
   // Room for the fish, puffed, between the words and the text above them.
   const room = box.bottom - aside.bottom - em * 0.62 - em * 0.12;
-  const full = clamp(room / (em * 0.72), 1, 2.6);
+  const full = clamp(room / (em * 0.72), 1, 3.6);
   const progress = still
     ? 1
     : clamp(1 - box.top / Math.min(height, box.height), 0, 1);
   const eased = 1 - (1 - progress) ** 2;
   riser.style.transform = `scaleY(${(0.3 + (full - 0.3) * eased).toFixed(4)})`;
-}
-
-/** Titles on upright screens are as tall as the room above the text and picture lets them be. */
-export function standUp(page: HTMLElement) {
-  const titles = [...page.querySelectorAll<HTMLElement>("[data-tall]")];
-  const sizing = new ResizeObserver(() => {
-    for (const title of titles) {
-      const natural = title.firstElementChild as HTMLElement;
-      const tall = clamp(title.clientHeight / natural.offsetHeight, 1, 3.2);
-      title.style.setProperty("--tall", tall.toFixed(3));
-    }
-  });
-  titles.forEach((title) => sizing.observe(title));
-  return () => sizing.disconnect();
 }
 
 /** Shows what the fish does: once as the page opens, and once when you reach the end. */
@@ -42,16 +28,21 @@ export function greet(page: HTMLElement) {
   let hasSaidBye = false;
   const poke = () => page.dispatchEvent(new Event(POKE));
 
-  if (!calm.matches && window.scrollY < 80) {
-    timers.push(window.setTimeout(poke, 700));
-    // The air it lets out blows the last word away.
+  if (!calm.matches)
     timers.push(
       window.setTimeout(() => {
-        const word = page.querySelector<HTMLElement>("[data-act='dash']");
-        if (word) play(word);
-      }, 2680),
+        // Only known by now: going back restores the scroll after the page is there.
+        if (window.scrollY > 80) return;
+        poke();
+        // The air it lets out blows the last word away.
+        timers.push(
+          window.setTimeout(() => {
+            const word = page.querySelector<HTMLElement>("[data-act='dash']");
+            if (word) play(word);
+          }, 1980),
+        );
+      }, 700),
     );
-  }
 
   return {
     update(isAtEnd: boolean) {
