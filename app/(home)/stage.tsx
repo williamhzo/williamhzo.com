@@ -13,11 +13,11 @@ import { condensed } from "./font";
 import styles from "./home.module.css";
 
 /**
- * A link in a pinned layer always counts as on screen, even before its turn or
+ * What can take the focus in a pinned layer always counts as on screen, even before its turn or
  * after it. Reaching it with the keyboard goes to the moment it is shown.
  */
 function goToFocused({ target, currentTarget }: FocusEvent<HTMLElement>) {
-  if (!target.matches("a:focus-visible")) return;
+  if (!target.matches(":is(a, button):focus-visible")) return;
   const stop = target.closest<HTMLElement>("[data-stop]")?.dataset.stop;
   if (!stop) return;
   document.getElementById(stop)?.scrollIntoView();

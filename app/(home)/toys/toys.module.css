@@ -64,7 +64,7 @@
 }
 
 .map {
-  width: 70%;
+  width: 65%;
   max-height: 100%;
   margin-left: 17%;
   overflow: visible;
@@ -73,7 +73,6 @@
 .map g {
   pointer-events: auto;
   cursor: pointer;
-  transition: transform 260ms var(--ease-out);
 }
 
 .map path {
@@ -89,8 +88,26 @@
   pointer-events: none;
 }
 
-.map g[data-pointed] {
-  transform: scale(1.09);
+/* The one below keeps the pointer, or it would flicker at the edges */
+.pointed.pointed,
+.pointed.pointed g {
+  pointer-events: none;
+}
+
+.pointed g {
+  animation: lift 220ms var(--ease-out) both;
+}
+
+.pointed path {
+  stroke: var(--ink);
+  stroke-width: 5;
+  transition: none;
+}
+
+@keyframes lift {
+  to {
+    transform: scale(1.1);
+  }
 }
 
 .map g[data-first] path {
@@ -223,8 +240,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .map g,
   .map path {
     transition: none;
+  }
+  .pointed g {
+    animation-duration: 1ms;
   }
 }

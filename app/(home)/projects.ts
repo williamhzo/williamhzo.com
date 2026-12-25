@@ -114,7 +114,7 @@ export const projects: ProjectProps[] = [
     ground: "#ffd900",
     ink: "#17150f",
     Toy: Dots,
-    hint: "Give it a poke",
+    hint: "Poke it for more",
   },
   {
     title: "Athena",

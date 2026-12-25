@@ -40,7 +40,8 @@ export function Dots() {
           key = `${columns} ${rows}`;
           state = new Float32Array(columns * rows * 4);
         }
-        if (pointer.isClicked) chosen += 1;
+        const { isClicked } = pointer;
+        if (isClicked) chosen += 1;
         const wanted = (chosen + Math.floor(drift * 2.99)) % shapes.length;
         if (wanted !== to && since >= 1) {
           from = to;
@@ -110,7 +111,7 @@ export function Dots() {
           }
         ctx.fillStyle = INK;
         ctx.fill(path);
-        return pointer.isOver;
+        return isClicked;
       },
     );
   }, []);

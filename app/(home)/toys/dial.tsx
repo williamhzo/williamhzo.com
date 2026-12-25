@@ -37,7 +37,7 @@ export function Dial() {
     if (!canvas) return;
     const family = getComputedStyle(canvas).fontFamily;
     let names: { image: HTMLCanvasElement; width: number }[] = [];
-    let drawnAt = 0;
+    let drawnAt = "";
     let at = 0;
     let speed = 0;
     let offset = 0;
@@ -45,14 +45,16 @@ export function Dial() {
     let isHeld = false;
     let said = "";
 
-    function render(size: number) {
-      drawnAt = size;
+    /** Every name as large as it can be and still fit the screen. */
+    function render(size: number, room: number) {
       names = stations.map(({ name }) => {
         const image = document.createElement("canvas");
         const ctx = image.getContext("2d")!;
-        const font = `400 ${size}px ${family}`;
-        ctx.font = font;
-        const width = Math.ceil(ctx.measureText(name).width + size * 0.1);
+        ctx.font = `400 ${size}px ${family}`;
+        const full = ctx.measureText(name).width;
+        const fit = Math.min(1, room / full);
+        const font = `400 ${size * fit}px ${family}`;
+        const width = Math.ceil(full * fit + size * 0.1);
         image.width = width * 2;
         image.height = size * 2.4;
         ctx.scale(2, 2);
@@ -70,7 +72,8 @@ export function Dial() {
         const size = Math.round(
           Math.min(height * 0.62, width * (width < 700 ? 0.4 : 0.3)),
         );
-        if (size !== drawnAt) render(size);
+        if (drawnAt !== `${size} ${width}`) render(size, width * 0.88);
+        drawnAt = `${size} ${width}`;
         const gap = size * 0.55;
         const centres: number[] = [];
         let x = 0;
@@ -152,10 +155,11 @@ export function Dial() {
         }
 
         const { city, zone } = stations[nearest];
-        const text = detuned > 0.5 ? "" : `${city}, ${timeIn(zone)}`;
-        if (label.current && text !== said) {
-          label.current.textContent = text;
-          said = text;
+        // The time is only looked up when it can have changed.
+        const now = detuned > 0.5 ? "" : `${nearest} ${Math.floor(time)}`;
+        if (label.current && now !== said) {
+          label.current.textContent = now && `${city}, ${timeIn(zone)}`;
+          said = now;
         }
         return pointer.isDown;
       },

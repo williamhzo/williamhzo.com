@@ -310,13 +310,14 @@
 .elsewhere {
   display: flex;
   height: max-content;
-  margin: -0.5rem -0.75rem;
+  --space: min(0.75rem, 3vw);
+  margin: -0.5rem calc(-1 * var(--space));
   font-weight: 500;
 }
 
 .elsewhere a {
   display: block;
-  padding: 0.5rem 0.75rem;
+  padding: 0.5rem var(--space);
 }
 
 /* Where the fish waits after the writing, straight above the "i" it drops to */

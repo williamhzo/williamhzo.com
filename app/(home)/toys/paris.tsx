@@ -25,6 +25,39 @@ function blueAt(place: number) {
   return `color-mix(in srgb, ${blues[index]} ${share}%, ${blues[index + 1]})`;
 }
 
+function District({
+  area: { number, d, x, y, size },
+  place,
+  onPoint,
+}: {
+  area: (typeof paris.areas)[number];
+  place: number;
+  onPoint?: () => void;
+}) {
+  return (
+    <g
+      data-first={place === 1 || undefined}
+      style={{ transformOrigin: `${x}px ${y}px` }}
+      onPointerEnter={onPoint}
+      onClick={onPoint}
+    >
+      <path
+        d={d}
+        fill={blueAt(place)}
+        style={{ transitionDelay: `${place * 14}ms` }}
+      />
+      <text
+        x={x}
+        y={y + size * 0.36}
+        fontSize={size}
+        fill={place < 12 ? "#fff" : "#0b2a8f"}
+      >
+        {number}
+      </text>
+    </g>
+  );
+}
+
 /** Paris, ranked for someone. */
 export function Paris() {
   const [person, setPerson] = useState(0);
@@ -57,6 +90,15 @@ export function Paris() {
             </button>
           ))}
         </div>
+        <ol className="sr-only">
+          {[...paris.areas]
+            .sort((a, b) => a.ranks[person] - b.ranks[person])
+            .map(({ number, name }) => (
+              <li key={number}>
+                {ordinal(number)}, {name}
+              </li>
+            ))}
+        </ol>
       </div>
       <svg
         viewBox="-6 -6 1012 548"
@@ -64,38 +106,20 @@ export function Paris() {
         className={styles.map}
         onPointerLeave={() => setPointed(undefined)}
       >
-        {[...paris.areas]
-          .sort((a, b) => b.ranks[person] - a.ranks[person])
-          .map(({ number, d, x, y, size, ranks }) => {
-            const place = ranks[person];
-            return (
-              <g
-                key={number}
-                data-first={place === 1 || undefined}
-                data-pointed={number === pointed || undefined}
-                style={{
-                  transformOrigin: `${x}px ${y}px`,
-                  transitionDelay: `${place * 14}ms`,
-                }}
-                onPointerEnter={() => setPointed(number)}
-                onClick={() => setPointed(number)}
-              >
-                <path
-                  d={d}
-                  fill={blueAt(place)}
-                  style={{ transitionDelay: `${place * 14}ms` }}
-                />
-                <text
-                  x={x}
-                  y={y + size * 0.36}
-                  fontSize={size * 1.3}
-                  fill={place < 12 ? "#fff" : "#0b2a8f"}
-                >
-                  {number}
-                </text>
-              </g>
-            );
-          })}
+        {paris.areas.map((one) => (
+          <District
+            key={one.number}
+            area={one}
+            place={one.ranks[person]}
+            onPoint={() => setPointed(one.number)}
+          />
+        ))}
+        {/* Once more on top, or its neighbours would cover its edges */}
+        {pointed && (
+          <g key={pointed} className={styles.pointed}>
+            <District area={area} place={rank} />
+          </g>
+        )}
       </svg>
     </div>
   );

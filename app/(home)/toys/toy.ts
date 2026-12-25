@@ -18,6 +18,8 @@ export type Frame = {
     isDown: boolean;
     /** Moved since the last frame, while held down. */
     dragX: number;
+    /** Moved since this project came on. */
+    hasMoved: boolean;
     /** Clicked or tapped since the last frame. */
     isClicked: boolean;
   };
@@ -48,6 +50,7 @@ export function mountToy(
     isOver: false,
     isDown: false,
     dragX: 0,
+    hasMoved: false,
     isClicked: false,
   };
   let width = 0;
@@ -91,6 +94,7 @@ export function mountToy(
     if (pointer.isDown) pointer.dragX += x - pointer.x;
     pointer.x = x;
     pointer.y = y;
+    pointer.hasMoved = true;
     pointer.isOver =
       pointer.isDown ||
       (event.pointerType === "mouse" &&
@@ -141,7 +145,10 @@ export function mountToy(
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     wake();
   });
-  const watching = new MutationObserver(wake);
+  const watching = new MutationObserver(() => {
+    if (!isShown()) pointer.hasMoved = false;
+    wake();
+  });
   watching.observe(layer, { attributeFilter: ["data-shown"] });
   watching.observe(inside, { attributeFilter: ["data-seen"] });
   document.fonts.ready.then(() => !signal.aborted && sizing.observe(canvas));

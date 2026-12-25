@@ -122,7 +122,7 @@
   }
   .looks {
     position: absolute;
-    top: 100svh;
+    top: calc(100svh + 4.5rem);
     height: auto;
   }
   .look {
@@ -135,6 +135,8 @@
   }
   .index {
     position: static;
+    align-items: center;
+    height: 4.5rem;
     background: #0d0d0f;
   }
   .layer.layer:not([data-shown]) {

@@ -12,7 +12,7 @@ export function rise(page: HTMLElement, height: number, still: boolean) {
   const em = Number.parseFloat(getComputedStyle(riser).fontSize);
   // Room for the fish, puffed, between the words and the text above them.
   const room = box.bottom - aside.bottom - em * 0.62 - em * 0.12;
-  const full = clamp(room / (em * 0.72), 1, 2.6);
+  const full = clamp(room / (em * 0.72), 1, 3.6);
   const progress = still
     ? 1
     : clamp(1 - box.top / Math.min(height, box.height), 0, 1);

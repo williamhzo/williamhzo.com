@@ -18,17 +18,22 @@ const petals = [
 ];
 
 /** Light above 0 and dark below, for a point in flower lengths around the foot of the petals. */
-function shade(x: number, y: number, bloom: number, sway: number) {
+function shade(
+  x: number,
+  y: number,
+  bloom: number,
+  turns: { cos: number; sin: number }[],
+  hasLeaf: boolean,
+) {
   let value = 0;
   // The stem
   const bend = x - y * y * 0.12 + 0.02;
   if (y > -0.03 && Math.abs(bend) < 0.035) value = -0.95;
   // A leaf
   const leaf = Math.hypot((x - 0.2 - y * 0.12) / 0.1, (y - 0.42) / 0.36);
-  if (leaf < 1) value = -0.7 + leaf * 0.35;
-  for (const { lean, long, wide, light } of petals) {
-    const angle = lean * mix(0.34, 1.35, bloom) + sway;
-    const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+  if (hasLeaf && leaf < 1) value = -0.7 + leaf * 0.35;
+  for (const [index, { lean, long, wide, light }] of petals.entries()) {
+    const { cos, sin } = turns[index];
     const along = (x * sin - y * cos) / long;
     if (along < -0.02 || along > 1) continue;
     // Petals curl outwards as they open.
@@ -62,9 +67,12 @@ export function Tulip() {
       canvas,
       ({ ctx, width, height, time, dt, drift, still, pointer }) => {
         const cell = clamp(Math.sqrt(width * height) / 74, 6.5, 15);
-        const long = Math.min(height * 0.7, width * 0.95);
+        const long = Math.min(
+          height * (width < 700 ? 0.7 : 0.64),
+          width * 0.95,
+        );
         const foot = {
-          x: width * (width < 700 ? 0.47 : 0.5),
+          x: width * (width < 700 ? 0.49 : 0.47),
           y: height * (width < 700 ? 0.74 : 0.8),
         };
         const ease = (speed: number) => (still ? 1 : 1 - Math.exp(-dt * speed));
@@ -87,7 +95,7 @@ export function Tulip() {
           };
         }
         const lean = pointer.isOver
-          ? clamp((pointer.x - foot.x) / width, -0.5, 0.5) * 0.34
+          ? clamp((pointer.x - foot.x) / width, -0.5, 0.5) * 0.24
           : Math.sin(time * 0.8) * 0.03;
         if (still) sway = 0;
         else {
@@ -95,6 +103,12 @@ export function Tulip() {
           sway += swayVelocity * dt;
         }
 
+        const turns = petals.map(({ lean }) => {
+          const angle = lean * mix(0.34, 1.35, bloom) + sway;
+          return { cos: Math.cos(angle), sin: Math.sin(angle) };
+        });
+        // On an upright screen the leaf would grow behind the link.
+        const hasLeaf = width > height;
         const reach = cell * 9;
         const dark = new Path2D();
         const light = new Path2D();
@@ -108,7 +122,8 @@ export function Tulip() {
               (x - foot.x) / long,
               (y - foot.y) / long,
               bloom,
-              sway,
+              turns,
+              hasLeaf,
             );
             const close =
               press *
@@ -130,7 +145,7 @@ export function Tulip() {
         ctx.fill(dark);
         ctx.fillStyle = LIGHT;
         ctx.fill(light);
-        return near > 0.5;
+        return near > 0.5 && pointer.hasMoved;
       },
     );
   }, []);

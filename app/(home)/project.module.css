@@ -50,7 +50,7 @@
 }
 
 .foot {
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: end;
 }
 
@@ -71,15 +71,11 @@
 }
 
 .hint {
-  padding: 0.2em 0.6em;
-  background: var(--ground);
   font-weight: 500;
   transition: opacity 200ms ease-out;
 }
 
 [data-played] .hint {
-  padding: 0.2em 0.6em;
-  background: var(--ground);
   opacity: 0;
 }
 
@@ -141,14 +137,14 @@
   }
   .facts {
     grid-area: 1 / 1;
+    padding-top: 2.5rem;
   }
   .facts li:not(:first-child, :last-child:has(a)) {
     display: none;
   }
   .hint {
-    padding: 0.2em 0.6em;
-    background: var(--ground);
-    display: none;
+    grid-area: 1 / 1;
+    align-self: start;
   }
   .real {
     grid-column: 2;
@@ -166,10 +162,13 @@
   .description {
     font-size: 1.0625rem;
   }
-  .facts,
   .hint,
-  .picture {
+  .picture,
+  .facts li:not(:last-child:has(a)) {
     display: none;
+  }
+  .facts {
+    padding: 0;
   }
   .real {
     width: auto;
@@ -185,9 +184,15 @@
   .project .title {
     font-size: 20svh;
   }
+  .foot {
+    grid-template-columns: auto minmax(0, 1fr);
+    width: 42vw;
+  }
+  .facts {
+    grid-area: 1 / 2;
+  }
   .real {
-    grid-column: 1;
-    justify-self: start;
+    grid-area: 1 / 1;
   }
 }
 
