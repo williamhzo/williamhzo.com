@@ -122,6 +122,11 @@ export function Dots() {
   return (
     <div className={styles.toy}>
       <canvas ref={start} aria-hidden="true" className={styles.clickable} />
+      <p
+        data-result="The dots take another shape."
+        aria-live="polite"
+        className="sr-only"
+      />
     </div>
   );
 }

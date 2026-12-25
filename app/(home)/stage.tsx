@@ -72,15 +72,19 @@ export function Stage({ children }: { children: ReactNode }) {
     links[focused.current]?.focus({ preventScroll: true });
     const unmount = mountBlink(page, canvas);
     let settling = 0;
+    let landing = 0;
     // The scroll follows an address, and the project follows the scroll.
     const onArrival = () => {
+      cancelAnimationFrame(landing);
       window.clearTimeout(settling);
+      landing = requestAnimationFrame(focusOnSeen);
       settling = window.setTimeout(focusOnSeen, 300);
     };
     onArrival();
     window.addEventListener("popstate", onArrival);
     return () => {
       window.removeEventListener("popstate", onArrival);
+      cancelAnimationFrame(landing);
       window.clearTimeout(settling);
       focused.current = links.findIndex(
         (link) => link === document.activeElement,

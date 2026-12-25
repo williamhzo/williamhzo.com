@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import styles from "./toys.module.css";
 import paris from "./paris.json";
 
@@ -43,11 +43,16 @@ function District({
   return (
     <g
       data-first={place === 1 || undefined}
-      style={{ transformOrigin: `${x}px ${y}px` }}
+      style={
+        {
+          transformOrigin: `${x}px ${y}px`,
+          "--wait": `${place * 18}ms`,
+        } as CSSProperties
+      }
       onPointerEnter={onPoint}
       onClick={onPoint}
     >
-      <path d={d} fill={fill} style={{ transitionDelay: `${place * 14}ms` }} />
+      <path d={d} fill={fill} />
       <text x={x} y={y + size * 0.36} fontSize={size} fill={ink}>
         {number}
       </text>

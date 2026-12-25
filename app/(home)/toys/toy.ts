@@ -142,9 +142,18 @@ export function mountToy(
     wake();
   };
   canvas.addEventListener("click", () => dragged < 8 && play(), { signal });
-  layer
-    .querySelector("[data-play]")
-    ?.addEventListener("click", play, { signal });
+  const result = layer.querySelector<HTMLElement>("[data-result]");
+  layer.querySelector("[data-play]")?.addEventListener(
+    "click",
+    () => {
+      play();
+      if (!result) return;
+      result.textContent = result.dataset.result!;
+      // Empty again, or pressing twice would say it once.
+      window.setTimeout(() => (result.textContent = ""), 1000);
+    },
+    { signal },
+  );
 
   const sizing = new ResizeObserver(() => {
     const ratio = Math.min(window.devicePixelRatio, 2);

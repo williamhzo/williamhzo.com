@@ -88,7 +88,8 @@ export function Tulip() {
                   (long * 0.8),
             )
           : 0;
-        open = pointer.isClicked ? 2.4 : Math.max(0, open - dt);
+        if (pointer.isClicked) open = still && open ? 0 : 2.4;
+        else if (!still) open = Math.max(0, open - dt);
         const goal = drift * 0.75 + Math.max(near, open ? 1 : 0) * 0.8;
         bloom = mix(
           bloom,
@@ -156,6 +157,11 @@ export function Tulip() {
   return (
     <div className={`${styles.toy} ${styles.deep}`}>
       <canvas ref={start} aria-hidden="true" className={styles.clickable} />
+      <p
+        data-result="The tulip opens."
+        aria-live="polite"
+        className="sr-only"
+      />
     </div>
   );
 }

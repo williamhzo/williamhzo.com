@@ -80,7 +80,11 @@
   stroke: var(--ground);
   stroke-width: 3;
   stroke-linejoin: round;
-  transition: fill 260ms var(--ease-out);
+}
+
+/* One after the other down the ranking. A district and its number change at once, or it could not be read. */
+.map :is(path, text) {
+  transition: fill 1ms var(--wait);
 }
 
 .map text {
@@ -274,7 +278,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .map path {
+  .map :is(path, text) {
     transition: none;
   }
   .pointed g {

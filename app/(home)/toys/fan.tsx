@@ -248,6 +248,11 @@ export function Fan() {
   return (
     <div className={styles.toy}>
       <canvas ref={start} aria-hidden="true" className={styles.draggable} />
+      <p
+        data-result="The engine speeds up."
+        aria-live="polite"
+        className="sr-only"
+      />
       <p ref={label} aria-hidden="true" className={styles.tag} />
     </div>
   );
