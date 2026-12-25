@@ -69,6 +69,7 @@
   max-height: calc(100% - 3.25rem);
   margin-left: 17%;
   overflow: visible;
+  user-select: none;
 }
 
 .map g {
@@ -243,6 +244,10 @@
   }
   .band {
     margin-block: 3rem 2rem;
+  }
+  /* The only screens where it does not start at the edge. A name at rest leaves this much free. */
+  .band canvas {
+    mask-image: linear-gradient(to right, transparent, #000 6%);
   }
 }
 

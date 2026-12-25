@@ -28,16 +28,21 @@ export function greet(page: HTMLElement) {
   let hasSaidBye = false;
   const poke = () => page.dispatchEvent(new Event(POKE));
 
-  if (!calm.matches && window.scrollY < 80) {
-    timers.push(window.setTimeout(poke, 700));
-    // The air it lets out blows the last word away.
+  if (!calm.matches)
     timers.push(
       window.setTimeout(() => {
-        const word = page.querySelector<HTMLElement>("[data-act='dash']");
-        if (word) play(word);
-      }, 2680),
+        // Only known by now: going back restores the scroll after the page is there.
+        if (window.scrollY > 80) return;
+        poke();
+        // The air it lets out blows the last word away.
+        timers.push(
+          window.setTimeout(() => {
+            const word = page.querySelector<HTMLElement>("[data-act='dash']");
+            if (word) play(word);
+          }, 1980),
+        );
+      }, 700),
     );
-  }
 
   return {
     update(isAtEnd: boolean) {

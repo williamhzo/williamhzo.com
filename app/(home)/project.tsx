@@ -31,7 +31,11 @@ export function Project({
         <h2 className={`${home.title} ${styles.title}`}>{title}</h2>
         <div className={styles.about}>
           <p className={styles.description}>{description}</p>
-          <p>{[role, years].filter(Boolean).join(", ")}</p>
+          <p>
+            {role}
+            {role && years && ", "}
+            <span className="whitespace-nowrap">{years}</span>
+          </p>
         </div>
       </div>
       <Toy />

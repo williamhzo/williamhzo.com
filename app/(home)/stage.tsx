@@ -78,8 +78,8 @@ export function Stage({ children }: { children: ReactNode }) {
     let landing = 0;
     let link: HTMLElement | undefined = links[left];
     const land = () => {
-      const { top = -1 } = link?.getBoundingClientRect() ?? {};
-      if (top > 0 && top < window.innerHeight)
+      const { top = 0, bottom = 0 } = link?.getBoundingClientRect() ?? {};
+      if (bottom > 0 && top < window.innerHeight)
         link?.focus({ preventScroll: true });
       link = undefined;
       focusOnSeen(isCalmNow());

@@ -65,7 +65,9 @@ function Contact() {
         </p>
         <p className={styles.colophon}>
           {colophon.text}{" "}
-          <Link href={colophon.link.url}>{colophon.link.label}</Link>
+          <Link href={colophon.link.url} className="whitespace-nowrap">
+            {colophon.link.label}
+          </Link>
         </p>
         <ul role="list" className={styles.elsewhere}>
           {elsewhere.map((link) => (
