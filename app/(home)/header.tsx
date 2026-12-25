@@ -37,6 +37,8 @@ export function focusOnSeen() {
     document.querySelector<HTMLElement>("[data-seen] > [data-shown]") ??
     document.querySelector("header")!;
   const focused = document.activeElement;
+  // A page opened at the top starts there by itself.
+  if (focused === document.body && !window.scrollY) return;
   const isOnName =
     seen.matches("[data-project]") && focused?.closest("[data-index]");
   if (!isOnName && !seen.contains(focused)) focusOn(seen);

@@ -19,12 +19,16 @@ import styles from "./home.module.css";
  * after it. Reaching it with the keyboard goes to the moment it is shown.
  */
 function goToFocused({ target, currentTarget }: FocusEvent<HTMLElement>) {
-  if (!target.matches(":is(a, button):focus-visible")) return;
+  if (target.matches(":is(a, button):focus-visible"))
+    bringUp(target, currentTarget);
+}
+
+function bringUp(target: Element, page: HTMLElement) {
   const stop = target.closest<HTMLElement>("[data-stop]")?.dataset.stop;
   if (!stop) return;
   document.getElementById(stop)?.scrollIntoView();
   target.scrollIntoView({ block: "nearest" });
-  currentTarget.dispatchEvent(new Event(SETTLE));
+  page.dispatchEvent(new Event(SETTLE));
 }
 
 /**
@@ -49,6 +53,14 @@ function watchCalm(onChange: () => void) {
   return () => calm.removeEventListener("change", onChange);
 }
 
+function onClick(event: MouseEvent<HTMLElement>) {
+  dropHash(event);
+  // A screen reader can press what is not on screen, without a pointer or the focus.
+  const pressed = (event.target as Element).closest("a, button");
+  if (pressed && !event.detail && pressed !== document.activeElement)
+    bringUp(pressed, event.currentTarget);
+}
+
 /** The page, with a canvas over the screen for the fish. */
 export function Stage({ children }: { children: ReactNode }) {
   // Which link had the focus, for when the page starts over.
@@ -65,7 +77,7 @@ export function Stage({ children }: { children: ReactNode }) {
       window.clearTimeout(settling);
       settling = window.setTimeout(focusOnSeen, 300);
     };
-    if (window.location.hash) onArrival();
+    onArrival();
     window.addEventListener("popstate", onArrival);
     return () => {
       window.removeEventListener("popstate", onArrival);
@@ -89,7 +101,7 @@ export function Stage({ children }: { children: ReactNode }) {
       data-home
       ref={start}
       onFocus={goToFocused}
-      onClickCapture={dropHash}
+      onClickCapture={onClick}
       className={`${condensed.variable} ${styles.page}`}
     >
       <canvas aria-hidden="true" className={styles.canvas} />

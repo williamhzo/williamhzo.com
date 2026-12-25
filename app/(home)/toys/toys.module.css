@@ -64,7 +64,7 @@
 }
 
 .map {
-  width: 65%;
+  width: 63%;
   /* Above the button */
   max-height: calc(100% - 3.25rem);
   margin-left: 17%;

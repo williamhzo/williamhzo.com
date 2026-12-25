@@ -15,15 +15,20 @@ const ordinal = (number: number) =>
         ? "3rd"
         : `${number}th`;
 
-const blues = ["#0b2a8f", "#1f4fe3", "#5c93fa", "#82aeff"];
-
-/** Darker ranks higher. The last one still stands out from the page. */
-function blueAt(place: number) {
-  const at = ((place - 1) / 19) * (blues.length - 1);
-  const index = Math.min(blues.length - 2, Math.floor(at));
-  const share = Math.round((1 - at + index) * 100);
-  return `color-mix(in srgb, ${blues[index]} ${share}%, ${blues[index + 1]})`;
-}
+/**
+ * Darker ranks higher, and the last one still stands out from the page. The blues in between
+ * are left out, because neither white nor dark numbers are easy to read on them.
+ */
+const colorsAt = (place: number) =>
+  place < 12
+    ? {
+        fill: `color-mix(in srgb, #3063ea ${(place - 1) * 10}%, #0b2a8f)`,
+        ink: "#fff",
+      }
+    : {
+        fill: `color-mix(in srgb, #82aeff ${(place - 12) * 12.5}%, #5c93fa)`,
+        ink: "#061a5e",
+      };
 
 function District({
   area: { number, d, x, y, size },
@@ -34,6 +39,7 @@ function District({
   place: number;
   onPoint?: () => void;
 }) {
+  const { fill, ink } = colorsAt(place);
   return (
     <g
       data-first={place === 1 || undefined}
@@ -41,17 +47,8 @@ function District({
       onPointerEnter={onPoint}
       onClick={onPoint}
     >
-      <path
-        d={d}
-        fill={blueAt(place)}
-        style={{ transitionDelay: `${place * 14}ms` }}
-      />
-      <text
-        x={x}
-        y={y + size * 0.36}
-        fontSize={size}
-        fill={place < 12 ? "#fff" : "#061a5e"}
-      >
+      <path d={d} fill={fill} style={{ transitionDelay: `${place * 14}ms` }} />
+      <text x={x} y={y + size * 0.36} fontSize={size} fill={ink}>
         {number}
       </text>
     </g>
