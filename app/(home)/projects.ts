@@ -42,7 +42,7 @@ export const projects: ProjectProps[] = [
     facts: [
       "About 190 handpicked stations in 42 countries",
       "One lives on a narrowboat, one in a shipping container",
-      "On the web and Android, iPhone in beta",
+      "On the web and Google Play, iPhone on TestFlight",
     ],
     url: paths.scenes,
     domain: "scenesradio.com",
@@ -57,12 +57,12 @@ export const projects: ProjectProps[] = [
   {
     title: "Klap",
     description:
-      "Startups outgrow their internal tools fast. At Klap, I work out what should replace them, then design and build it.",
+      "Startups run on workflows nobody designed. At Klap, I work out what should replace them, then design and build it.",
     role: "Product Engineer",
     years: "2026 – now",
     facts: [
       "Three people and an AI called Lisa",
-      "The team covers custom tools, sales ops and AI",
+      "Custom tools, sales ops and AI for tech startups",
       "Scenes is one of its in-house products",
     ],
     url: paths.klap,
@@ -83,7 +83,7 @@ export const projects: ProjectProps[] = [
     years: "2026",
     facts: [
       "10 dimensions, from housing prices to nightlife",
-      "Reweighted for tourists, families or business owners",
+      "The ranking shifts for tourists, families or businesses",
       "Open data, open source, in French and English",
     ],
     source: { label: "Quartier on GitHub", url: paths.quartierRepo },
@@ -101,7 +101,7 @@ export const projects: ProjectProps[] = [
   {
     title: "Shape",
     description:
-      "Shape is an Ethereum network for NFTs. I designed and built marketplaces and agentic fintech products, and gave other developers a head start.",
+      "Shape is an Ethereum network for NFTs. I designed and built marketplaces and agentic fintech products, plus the tools other developers start from.",
     role: "Product Engineer",
     years: "2024 – 2026",
     facts: [
@@ -123,7 +123,7 @@ export const projects: ProjectProps[] = [
   {
     title: "Athena",
     description:
-      "An aircraft part leaves its story in emails, PDFs and spreadsheets. I built shared digital records for aerospace parts, from architecture to design.",
+      "An aircraft part’s history sits in emails, PDFs and spreadsheets. I built shared digital records for aerospace parts, from architecture to design.",
     role: "Staff Product Engineer",
     years: "2025 – 2026",
     facts: [
