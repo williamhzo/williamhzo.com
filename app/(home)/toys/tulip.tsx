@@ -92,7 +92,7 @@ export function Tulip() {
         const goal = drift * 0.75 + Math.max(near, open ? 1 : 0) * 0.8;
         bloom = mix(
           bloom,
-          clamp(goal, 0, isStacked || width < 700 ? 0.6 : 1.15),
+          clamp(goal, 0, width < 700 ? 0.5 : isStacked ? 0.6 : 1.15),
           ease(5),
         );
         press = mix(press, pointer.isOver ? 1 : 0, ease(9));

@@ -5,21 +5,25 @@ import Link from "next/link";
 import styles from "./home.module.css";
 
 /**
- * The next Tab carries on from the place a link leads to. What is pinned comes
+ * The next Tab carries on from the place a hash names. What is pinned comes
  * earlier in the page than the spot it is shown at.
  */
-export function carryOn({ currentTarget }: MouseEvent<HTMLAnchorElement>) {
-  const stop = currentTarget.hash.slice(1);
+export function focusOn(hash: string, isProject = false) {
+  const stop = CSS.escape(hash.slice(1));
   // The row of names has the same stop as the first project.
-  const pinned = currentTarget.closest("[data-index]")
-    ? `[data-project][data-stop="${stop}"]`
-    : `[data-stop="${stop}"]`;
+  const pinned = `${isProject ? "[data-project]" : ""}[data-stop="${stop}"]`;
   const place =
     document.querySelector<HTMLElement>(pinned) ??
     document.getElementById(stop);
   if (!place) return;
   place.tabIndex = -1;
-  window.setTimeout(() => place.focus({ preventScroll: true }));
+  place.focus({ preventScroll: true });
+}
+
+export function carryOn({ currentTarget }: MouseEvent<HTMLAnchorElement>) {
+  const { hash } = currentTarget;
+  const isProject = !!currentTarget.closest("[data-index]");
+  window.setTimeout(() => focusOn(hash, isProject));
 }
 
 export function Header() {

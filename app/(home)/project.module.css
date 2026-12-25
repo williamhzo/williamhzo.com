@@ -202,9 +202,12 @@
   .hint {
     grid-area: 1 / 1 / 2 / -1;
   }
-  .facts,
+  .facts {
+    grid-area: 2 / 2;
+  }
   .real {
-    grid-row: 2;
+    grid-area: 2 / 1;
+    justify-self: start;
   }
 }
 

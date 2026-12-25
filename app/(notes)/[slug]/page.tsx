@@ -24,7 +24,7 @@ export default async function Page({
         <p className="max-w-[48ch] text-pretty">{metadata.description}</p>
         <time dateTime={metadata.publishedDate}>{formattedDate}</time>
       </div>
-      <div className="prose prose-lg prose-headings:text-link prose-headings:font-medium prose-headings:tracking-tight prose-a:text-link prose-a:underline-offset-4 prose-hr:border-link/20 prose-pre:rounded-none prose-pre:bg-[#17150f] mx-auto text-pretty text-[#17150f]">
+      <div className="prose prose-lg prose-headings:text-link prose-headings:font-medium prose-headings:tracking-tight prose-a:text-link prose-a:underline-offset-4 marker:text-link prose-hr:border-link/20 prose-pre:rounded-none prose-pre:bg-[#17150f] mx-auto text-pretty text-[#17150f]">
         <Post />
       </div>
     </article>

@@ -472,6 +472,13 @@
   }
 }
 
+/* No fish without scripts */
+@media (scripting: none) {
+  .gap {
+    width: 0.24em;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dot,
   .stool:has([data-fish]) .dot {

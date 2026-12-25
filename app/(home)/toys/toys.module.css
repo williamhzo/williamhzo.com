@@ -245,6 +245,13 @@
   }
 }
 
+/* No height for two lines: the longest one just fits */
+@media (max-height: 39.99rem) and (max-width: 47.99rem) {
+  .sentence {
+    font-size: min(1.75rem, 5.7vw);
+  }
+}
+
 @media (max-height: 49rem) and (max-width: 47.99rem) {
   .paris {
     gap: 0.5rem;

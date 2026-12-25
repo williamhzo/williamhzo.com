@@ -48,7 +48,7 @@ export function Fan() {
           ? Math.min(height * 0.33, width * 0.36)
           : Math.min(height * 0.37, width * (width < 700 ? 0.36 : 0.23));
         const centre = {
-          x: width * (isStacked || width < 700 ? 0.51 : 0.52),
+          x: width * (isStacked || width < 700 ? 0.56 : 0.52),
           y: height * (isStacked ? 0.49 : 0.58),
         };
         const ease = (rate: number) => (still ? 1 : 1 - Math.exp(-dt * rate));

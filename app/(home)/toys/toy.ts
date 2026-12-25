@@ -90,7 +90,8 @@ export function mountToy(
   }
 
   function onPointer(event: PointerEvent) {
-    if (!isShown()) return;
+    // A second finger is there to zoom.
+    if (!event.isPrimary || !isShown()) return;
     const box = canvas.getBoundingClientRect();
     if (box.bottom < 0 || box.top > window.innerHeight) return;
     const x = event.clientX - box.left;
@@ -115,7 +116,7 @@ export function mountToy(
   canvas.addEventListener(
     "pointerdown",
     (event) => {
-      if (event.button) return;
+      if (event.button || !event.isPrimary) return;
       onPointer(event);
       pointer.isDown = true;
       dragged = 0;

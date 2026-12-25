@@ -11,6 +11,7 @@ import {
 import { mountBlink } from "./blink";
 import { SETTLE } from "./engine";
 import { condensed } from "./font";
+import { focusOn } from "./header";
 import styles from "./home.module.css";
 
 /**
@@ -31,7 +32,9 @@ function goToFocused({ target, currentTarget }: FocusEvent<HTMLElement>) {
  * you were. Without it the browser goes back to where you left.
  */
 function dropHash({ target }: MouseEvent<HTMLElement>) {
-  if (!window.location.hash || !(target as Element).closest("a")) return;
+  const link = (target as Element).closest("a");
+  // This page stays where it is when a link opens another tab.
+  if (!window.location.hash || !link || link.target) return;
   const { pathname, search } = window.location;
   window.history.replaceState(window.history.state, "", pathname + search);
 }
@@ -52,7 +55,8 @@ export function Stage({ children }: { children: ReactNode }) {
     const canvas = page?.querySelector<HTMLCanvasElement>(":scope > canvas");
     if (!page || !canvas) return;
     const links = [...page.querySelectorAll("a")];
-    links[focused.current]?.focus({ preventScroll: true });
+    if (focused.current < 0) focusOn(window.location.hash);
+    else links[focused.current].focus({ preventScroll: true });
     const unmount = mountBlink(page, canvas);
     return () => {
       focused.current = links.findIndex(
