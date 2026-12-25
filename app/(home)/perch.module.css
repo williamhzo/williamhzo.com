@@ -1,0 +1,28 @@
+.perch.perch {
+  min-height: 100svh;
+  padding-bottom: 6rem;
+  background: #fff;
+  color: var(--blue);
+}
+
+.title {
+  padding: calc(var(--type) * 0.35) var(--gutter) 0;
+}
+
+.intro {
+  max-width: 34ch;
+  margin: 1.5rem var(--gutter) 3.5rem;
+  font-size: var(--text);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+.back {
+  display: inline-block;
+  margin: 0 var(--gutter);
+  padding: 0.5rem 0;
+  font-weight: 500;
+  text-decoration: underline 2px;
+  text-underline-offset: 0.25em;
+}

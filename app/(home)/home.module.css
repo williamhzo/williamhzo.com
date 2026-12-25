@@ -1,0 +1,491 @@
+.page {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --blue: var(--color-link);
+  --gutter: 1.5rem;
+  --type: min(11.5vw, calc((100svh - 6rem) / 4.75));
+  --closing: calc((100vw - 2 * var(--gutter)) / 3.8);
+  --text: clamp(1.25rem, 1.8vw, 2.25rem);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--blue);
+  color: #fff;
+  font-family: var(--font-geist-sans);
+  font-size: clamp(1.0625rem, 1.2vw, 1.5rem);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+.canvas {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  width: 100%;
+  height: 100lvh;
+  pointer-events: none;
+}
+
+.page [tabindex="-1"]:focus {
+  outline: none;
+}
+
+.page a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* What cannot be seen yet cannot be clicked, but the keyboard still gets there */
+.page.page [data-dark] *,
+.page.page [data-covered] {
+  pointer-events: none;
+}
+
+/* Above the letters that fly past it */
+.header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  height: 4.5rem;
+  padding: 1.25rem var(--gutter);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav a {
+  padding: 0.625rem 0;
+  margin: -0.625rem 0;
+}
+
+.nav a:hover,
+.elsewhere a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+/* The lettering */
+
+.sentence,
+.title,
+.closing,
+.postTitle {
+  font-family: var(--font-condensed);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+}
+
+.sentence {
+  display: grid;
+  align-content: end;
+  min-height: calc(100svh - 4.5rem);
+  padding: 0 var(--gutter) 1.5rem;
+  font-size: var(--type);
+  line-height: 0.94;
+}
+
+.lines {
+  position: relative;
+  display: block;
+}
+
+.title {
+  font-size: var(--type);
+  line-height: 0.94;
+}
+
+.lettering {
+  position: relative;
+  display: inline-block;
+  white-space: pre;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.letter,
+.stool {
+  display: inline-block;
+  transform-origin: 50% 87.4%;
+}
+
+.letter > span,
+.stool > span:first-child {
+  display: inline-block;
+  transform-origin: 50% 87.4%;
+}
+
+.lines .letter {
+  transform-origin: 50% 60%;
+}
+
+.stool {
+  position: relative;
+}
+
+/* The same letter again, showing nothing but its dot */
+.dot {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(-20% 0 72% 0);
+  transform-origin: 50% 20%;
+  transition:
+    transform 420ms 140ms
+      linear(
+        0,
+        0.19 7%,
+        0.62 17%,
+        0.96 27%,
+        1.11 36%,
+        1.13 42%,
+        1.03 58%,
+        0.98 70%,
+        1
+      ),
+    opacity 80ms 140ms;
+}
+
+/* It gives way just as the fish comes down on it */
+.stool:has([data-fish]) .dot {
+  opacity: 0;
+  transform: translateY(0.12em) scale(1.15, 0.6);
+  transition:
+    transform 110ms 560ms var(--ease-out),
+    opacity 60ms 610ms;
+}
+
+.gap {
+  position: relative;
+  display: inline-block;
+  width: 1.24em;
+  height: 0.7em;
+}
+
+.seat {
+  position: absolute;
+  bottom: 0.62em;
+  left: 50%;
+  width: 1em;
+  height: 1px;
+  margin-left: -0.5em;
+  pointer-events: none;
+}
+
+/* The tail makes the fish longer on the right */
+.gap .seat {
+  bottom: 0.07em;
+  margin-left: -0.55em;
+}
+
+/* Writing */
+
+.writing {
+  position: relative;
+  padding: 3.5rem 0 calc(var(--type) * 0.8);
+  background: #fff;
+  color: var(--blue);
+}
+
+.writing > .title {
+  padding: 0 var(--gutter);
+  margin-bottom: 0.3em;
+}
+
+.post {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.5em;
+  align-items: baseline;
+  gap: 0.25rem 2rem;
+  padding: 0.85rem var(--gutter) 1rem;
+  border-top: 2px solid var(--blue);
+}
+
+.posts li:last-child .post {
+  border-bottom: 2px solid var(--blue);
+}
+
+.postTitle {
+  font-size: clamp(2.25rem, 5vw, 5.5rem);
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.post p {
+  font-size: clamp(1em, 1.35vw, 1.75rem);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.date {
+  grid-area: 1 / 2;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 80rem) {
+  .post {
+    grid-template-columns: minmax(0, 1fr) 36vw 5.5em;
+  }
+  .date {
+    grid-area: 1 / 3;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .post:hover {
+    background: var(--blue);
+    color: #fff;
+  }
+}
+
+.post:focus-visible {
+  background: var(--blue);
+  color: #fff;
+}
+
+.page .post:focus-visible {
+  outline-offset: -9px;
+}
+
+.allNotes {
+  display: inline-block;
+  margin: 0.75rem var(--gutter) 0;
+  padding: 0.5rem 0;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+/* Contact */
+
+.contact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  height: 100svh;
+  min-height: 34rem;
+  padding: var(--gutter) var(--gutter) 0;
+  overflow: clip;
+}
+
+.aside {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.today {
+  /* Clear of the fish on its way down */
+  max-width: min(30ch, 28vw);
+  font-size: clamp(1.375rem, 2.1vw, 2.5rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+.colophon {
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+
+.colophon a {
+  font-weight: 500;
+  text-decoration: underline 2px;
+  text-underline-offset: 0.25em;
+}
+
+.elsewhere {
+  display: flex;
+  height: max-content;
+  --space: min(0.75rem, 3vw);
+  margin: -0.5rem calc(-1 * var(--space));
+  font-weight: 500;
+}
+
+.elsewhere a {
+  display: block;
+  padding: 0.5rem var(--space);
+}
+
+/* Where the fish waits after the writing, straight above the "i" it drops to */
+.edge {
+  position: absolute;
+  top: 0;
+  left: calc(var(--gutter) + 1.326 * var(--closing));
+  font-size: var(--type);
+}
+
+.edge .seat {
+  bottom: 0;
+}
+
+.closing {
+  font-size: var(--closing);
+  line-height: 0.94;
+}
+
+/* Only the letters are the link, not the empty line around them */
+.closing a {
+  display: block;
+  pointer-events: none;
+}
+
+.riser {
+  display: block;
+  transform-origin: 0 100%;
+}
+
+.closing .lettering {
+  pointer-events: auto;
+  vertical-align: bottom;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .page:not([data-on-fish]) .closing a:hover .lettering {
+    color: #ffc21a;
+  }
+}
+
+/* Upright screens break the sentence into shorter lines, and stretch them to fill the height */
+.narrow {
+  display: none;
+}
+
+@media (max-aspect-ratio: 1) {
+  .contact {
+    height: min(100svh, 105vw);
+  }
+  .page {
+    --type: min(
+      calc((100vw - 2 * var(--gutter)) * 0.1745),
+      calc((100svh - 6rem) / 7.7)
+    );
+  }
+  .sentence {
+    min-height: calc(100svh - 4.5rem);
+  }
+  .lines {
+    transform: scaleY(
+      clamp(1, tan(atan2(100svh - 6.75rem, var(--type) * 7.52)), 1.5)
+    );
+    transform-origin: 0 100%;
+  }
+  .narrow {
+    display: inline;
+  }
+  .postTitle {
+    font-size: clamp(2.25rem, 7vw, 5.5rem);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .page {
+    --gutter: 1.25rem;
+    font-size: 1rem;
+  }
+  .nav {
+    gap: 1rem;
+  }
+  /* A bigger seat makes a bigger fish */
+  .stool .seat,
+  .edge .seat {
+    width: 1.5em;
+    margin-left: -0.75em;
+  }
+  .post {
+    grid-template-columns: 1fr;
+  }
+  .post .date {
+    grid-area: auto;
+    font-size: 0.875rem;
+    text-align: left;
+  }
+  .contact {
+    height: min(100svh, 125vw);
+  }
+  .aside {
+    flex-direction: column;
+  }
+  .today {
+    max-width: 30ch;
+  }
+  .elsewhere {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 24rem) {
+  .header {
+    font-size: 0.9375rem;
+  }
+  .nav {
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 21rem) {
+  .nav a[href="#writing"] {
+    display: none;
+  }
+}
+
+/* Very short screens, most of them phones on their side */
+@media (max-height: 34rem) {
+  .contact {
+    min-height: 0;
+    gap: 1rem;
+  }
+  .aside {
+    gap: 1rem 2rem;
+  }
+  .today {
+    max-width: 38ch;
+    font-size: 1.0625rem;
+  }
+  .elsewhere {
+    font-size: 1rem;
+  }
+}
+
+@media (max-height: 34rem) and (min-width: 32rem) {
+  .aside {
+    flex-direction: row;
+  }
+}
+
+/* A smaller fish, or it would be over the text when it puffs up */
+@media (max-height: 40rem) and (min-width: 32rem), (max-height: 26rem) {
+  .closing .stool .seat {
+    width: 0.9em;
+    margin-left: -0.45em;
+  }
+}
+
+/* No fish without scripts */
+@media (scripting: none) {
+  .gap {
+    width: 0.24em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot,
+  .stool:has([data-fish]) .dot {
+    transform: none;
+    transition: opacity 120ms;
+  }
+}

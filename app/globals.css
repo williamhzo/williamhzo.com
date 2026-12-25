@@ -24,10 +24,6 @@
   .font-mono {
     font-family: var(--font-geist-mono);
   }
-
-  .font-serif {
-    font-family: var(--font-cormorant-garamond);
-  }
 }
 
 :root {
@@ -39,6 +35,11 @@
 }
 
 body {
+  font-family: var(--font-geist-sans);
   color: var(--color-foreground);
   background: var(--color-background);
+
+  &:has([data-home]) {
+    background: var(--color-link);
+  }
 }

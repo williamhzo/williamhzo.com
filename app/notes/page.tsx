@@ -1,47 +1,30 @@
-import { getBlogPosts } from "@/lib/blog";
-import { paths } from "@/constants";
-import Link from "next/link";
 import type { Metadata } from "next";
+import { getBlogPosts } from "@/lib/blog";
+import home from "../(home)/home.module.css";
+import { Title } from "../(home)/lettering";
+import { Perch } from "../(home)/perch";
+import styles from "../(home)/perch.module.css";
+import { Posts } from "../(home)/posts";
+
+const intro =
+  "On design, code and building products. Published whenever the blog paralysis lifts.";
 
 export const metadata: Metadata = {
   title: "Notes",
-  description: "Writing about web development, design, and building products.",
+  description: intro,
   alternates: {
     canonical: "/notes",
   },
 };
 
 export default async function NotesPage() {
-  const posts = await getBlogPosts();
-
   return (
-    <section className="mx-auto flex max-w-(--breakpoint-md) flex-col gap-6 px-6 pt-24">
-      <Link
-        href="/"
-        className="text-muted-foreground hover:text-accent font-normal transition-colors duration-150"
-      >
-        home
-      </Link>
-
-      <h1 className="text-accent font-sans font-medium">notes</h1>
-
-      <ul className="flex flex-col gap-6">
-        {posts.map((post) => (
-          <li key={post.slug}>
-            <Link
-              href={paths.post(post.slug)}
-              className="group flex flex-col items-start gap-0"
-            >
-              <span className="group-hover:text-foreground text-accent font-medium transition-colors duration-150">
-                {post.title}
-              </span>
-              <span className="text-muted-foreground">
-                {post.description.replace(/\.$/, "")}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <Perch>
+      <h1 className={`${home.title} ${styles.title}`}>
+        <Title seat="o">Notes</Title>
+      </h1>
+      <p className={styles.intro}>{intro}</p>
+      <Posts posts={await getBlogPosts()} />
+    </Perch>
   );
 }

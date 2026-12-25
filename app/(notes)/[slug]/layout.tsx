@@ -1,7 +1,8 @@
-import { getBlogPostMetadata } from "@/lib/blog";
-import { ChevronLeftIcon } from "lucide-react";
 import { Metadata } from "next";
 import Link from "next/link";
+import { condensed } from "@/app/(home)/font";
+import { paths } from "@/constants";
+import { getBlogPostMetadata } from "@/lib/blog";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -25,14 +26,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default function MdxLayout({ children }: { children: React.ReactNode }) {
   return (
-    <section className="prose mx-auto flex flex-col items-start gap-6 p-5 pt-24">
-      <Link
-        href="/"
-        className="text-muted-foreground hover:text-accent flex items-center gap-1 font-normal no-underline transition-colors duration-150"
-      >
-        <ChevronLeftIcon className="size-4" /> Home
-      </Link>
+    <div className={`${condensed.variable} text-link px-5 pb-32 sm:px-6`}>
+      <header className="flex justify-between py-5 text-lg font-medium">
+        <Link href="/">William</Link>
+        <Link href={paths.notes}>All notes</Link>
+      </header>
       {children}
-    </section>
+    </div>
   );
 }
