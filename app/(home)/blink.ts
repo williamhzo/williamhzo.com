@@ -2,7 +2,7 @@ import { createSeating, mountEngine } from "./engine";
 import { drawEyelids } from "./eyelids";
 import { createLooks } from "./looks";
 import { clamp } from "./pufferfish";
-import { createScrub, createView, greet, rise, standUp, JUMP } from "./scenes";
+import { createScrub, createView, greet, rise, JUMP } from "./scenes";
 
 /** Seconds for the lids to meet, and to stay together. */
 const SHUTTING = 0.13;
@@ -16,11 +16,12 @@ export function mountBlink(page: HTMLElement, canvas: HTMLCanvasElement) {
   const view = createView(page.querySelector<HTMLElement>("[data-through]")!);
   const layers = [...page.querySelectorAll<HTMLElement>("[data-project]")];
   const inside = layers[0].parentElement!;
+  const index = inside.querySelector<HTMLElement>("[data-index]")!;
+  const names = [...index.querySelectorAll("a")];
   const looks = page.querySelector<HTMLElement>("[data-looks]")!;
   const firstSeat = page.querySelector<HTMLElement>("[data-seat]")!;
   const lookAt = createLooks(looks);
   const greeting = greet(page);
-  const lieDown = standUp(page);
   const scrub = createScrub();
   let progress = 0;
   let current = 0;
@@ -29,13 +30,21 @@ export function mountBlink(page: HTMLElement, canvas: HTMLCanvasElement) {
   let drift = 0;
   const seatOf = createSeating(page, () => progress === 1);
 
-  function show(index: number) {
-    current = index;
+  function show(next: number) {
+    current = next;
     layers.forEach((layer, at) =>
-      layer.toggleAttribute("data-shown", at === index),
+      layer.toggleAttribute("data-shown", at === next),
     );
+    names.forEach((name, at) => {
+      if (at === next) name.setAttribute("aria-current", "true");
+      else name.removeAttribute("aria-current");
+    });
+    index.style.color = getComputedStyle(layers[next].firstElementChild!).color;
   }
-  show(0);
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    index.style.color = "#fff";
+  else show(0);
 
   const unmount = mountEngine(page, canvas, (frame) => {
     const { width, height, dt, jump, still } = frame;
@@ -52,23 +61,24 @@ export function mountBlink(page: HTMLElement, canvas: HTMLCanvasElement) {
         );
     const { seat, isAtEnd } = seatOf(height);
     greeting.update(isAtEnd);
+    inside.toggleAttribute("data-seen", progress > 0 && bottom > 0);
     if (still)
       return { seat: window.scrollY < height * 0.5 ? firstSeat : seat };
 
-    const { index, near, through } = lookAt(dt);
+    const { index: looked, near, through } = lookAt(dt);
     // Reached with the keyboard: there is nothing to wait for.
     const isSettling = jump === -Infinity;
     if (!isInside || isSettling || (jump < -JUMP && progress < 1)) {
-      if (index !== current) show(index);
+      if (looked !== current) show(looked);
       shut = 0;
       held = 0;
     }
     // Turning back before the lids meet opens them again.
-    const isShutting = index !== current || held > 0;
+    const isShutting = looked !== current || held > 0;
     if (isShutting) {
       shut = Math.min(1, shut + dt / SHUTTING);
       if (shut === 1) {
-        if (index !== current) show(index);
+        if (looked !== current) show(looked);
         held += dt;
         if (held > HELD) held = 0;
       }
@@ -76,7 +86,7 @@ export function mountBlink(page: HTMLElement, canvas: HTMLCanvasElement) {
     const { style } = layers[current];
     style.setProperty("--shut", shut.toFixed(4));
     // Starts after the point the links land on. The old picture stays where it is until the lids meet.
-    if (index === current) drift = clamp((through - 0.32) / 0.68, 0, 1);
+    if (looked === current) drift = clamp((through - 0.32) / 0.68, 0, 1);
     style.setProperty("--drift", drift.toFixed(4));
     inside.toggleAttribute("data-dark", shut > 0.2);
 
@@ -101,7 +111,6 @@ export function mountBlink(page: HTMLElement, canvas: HTMLCanvasElement) {
   });
   return () => {
     unmount();
-    lieDown();
     greeting.stop();
   };
 }

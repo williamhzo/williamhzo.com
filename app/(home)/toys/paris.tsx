@@ -1,0 +1,102 @@
+"use client";
+
+import { useState } from "react";
+import styles from "./toys.module.css";
+import paris from "./paris.json";
+
+const people = ["tourist", "young professional", "family", "business owner"];
+
+const ordinal = (number: number) =>
+  number === 1
+    ? "1st"
+    : number === 2
+      ? "2nd"
+      : number === 3
+        ? "3rd"
+        : `${number}th`;
+
+const blues = ["#0b2a8f", "#1d4ae0", "#5b95fb", "#d6e6ff"];
+
+/** Darker ranks higher. */
+function blueAt(place: number) {
+  const at = ((place - 1) / 19) * (blues.length - 1);
+  const index = Math.min(blues.length - 2, Math.floor(at));
+  const share = Math.round((1 - at + index) * 100);
+  return `color-mix(in srgb, ${blues[index]} ${share}%, ${blues[index + 1]})`;
+}
+
+/** Paris, ranked for someone. */
+export function Paris() {
+  const [person, setPerson] = useState(0);
+  const [pointed, setPointed] = useState<number>();
+  const best = paris.areas.find(({ ranks }) => ranks[person] === 1)!;
+  const area = paris.areas.find(({ number }) => number === pointed) ?? best;
+  const rank = area.ranks[person];
+
+  return (
+    <div className={styles.paris}>
+      <div className={styles.verdict}>
+        <p aria-live="polite" className={styles.sentence}>
+          For a {people[person]},{" "}
+          {rank === 1
+            ? `it’s the ${ordinal(area.number)}.`
+            : `the ${ordinal(area.number)} comes ${ordinal(rank)}.`}
+        </p>
+        <div role="group" aria-label="Rank Paris for" className={styles.people}>
+          {people.map((name, index) => (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={index === person}
+              onClick={() => {
+                setPerson(index);
+                setPointed(undefined);
+              }}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      </div>
+      <svg
+        viewBox="-6 -6 1012 548"
+        aria-hidden="true"
+        className={styles.map}
+        onPointerLeave={() => setPointed(undefined)}
+      >
+        {[...paris.areas]
+          .sort((a, b) => b.ranks[person] - a.ranks[person])
+          .map(({ number, d, x, y, size, ranks }) => {
+            const place = ranks[person];
+            return (
+              <g
+                key={number}
+                data-first={place === 1 || undefined}
+                data-pointed={number === pointed || undefined}
+                style={{
+                  transformOrigin: `${x}px ${y}px`,
+                  transitionDelay: `${place * 14}ms`,
+                }}
+                onPointerEnter={() => setPointed(number)}
+                onClick={() => setPointed(number)}
+              >
+                <path
+                  d={d}
+                  fill={blueAt(place)}
+                  style={{ transitionDelay: `${place * 14}ms` }}
+                />
+                <text
+                  x={x}
+                  y={y + size * 0.36}
+                  fontSize={size * 1.3}
+                  fill={place < 12 ? "#fff" : "#0b2a8f"}
+                >
+                  {number}
+                </text>
+              </g>
+            );
+          })}
+      </svg>
+    </div>
+  );
+}

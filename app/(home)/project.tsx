@@ -2,55 +2,62 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import { Link } from "@/components/link";
 import home from "./home.module.css";
+import styles from "./project.module.css";
 import type { ProjectProps } from "./projects";
-import styles from "./work.module.css";
 
-/** The picture takes the width. Everything there is to read sits above it. */
+/** Something of the project to play with, what there is to know in the corners, and the real thing one click away. */
 export function Project({
   title,
   description,
+  role,
+  years,
+  facts = [],
+  source,
   url,
   domain,
   image,
   alt,
   ground,
   ink,
-  focus,
-  focusSmall,
-  focusSquare,
-  ratioSmall,
+  Toy,
+  hint,
 }: ProjectProps) {
   return (
     <article
       className={styles.project}
-      style={
-        {
-          "--ground": ground,
-          "--ink": ink,
-          "--focus": focus,
-          "--focus-small": focusSmall,
-          "--focus-square": focusSquare,
-          "--ratio-small": ratioSmall,
-        } as CSSProperties
-      }
+      style={{ "--ground": ground, "--ink": ink } as CSSProperties}
     >
-      <Link href={url} className={styles.link}>
-        <h2 data-tall className={`${home.title} ${styles.title}`}>
-          <span className={home.lettering}>{title}</span>
-        </h2>
+      <div className={styles.head}>
+        <h2 className={`${home.title} ${styles.title}`}>{title}</h2>
         <div className={styles.about}>
           <p className={styles.description}>{description}</p>
-          <p className={styles.domain}>{domain}</p>
+          <p>{[role, years].filter(Boolean).join(", ")}</p>
         </div>
-        <span className={styles.picture}>
-          <Image
-            src={image}
-            alt={alt}
-            sizes="(min-width: 48rem) 100vw, 140vw"
-            loading="eager"
-          />
-        </span>
-      </Link>
+      </div>
+      <Toy />
+      <div className={styles.foot}>
+        <ul role="list" className={styles.facts}>
+          {facts.map((fact) => (
+            <li key={fact}>{fact}</li>
+          ))}
+          {source && (
+            <li>
+              <Link href={source.url}>{source.label}</Link>
+            </li>
+          )}
+        </ul>
+        {hint && (
+          <p aria-hidden="true" className={styles.hint}>
+            {hint}
+          </p>
+        )}
+        <Link href={url} className={styles.real}>
+          <span className={styles.picture}>
+            <Image src={image} alt={alt} sizes="24rem" loading="eager" />
+          </span>
+          <span>{domain}</span>
+        </Link>
+      </div>
     </article>
   );
 }

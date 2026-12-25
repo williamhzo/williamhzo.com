@@ -1,6 +1,8 @@
 import { Link } from "@/components/link";
 import { paths } from "@/constants";
 import { getBlogPosts } from "@/lib/blog";
+import { About } from "./about";
+import { colophon } from "./copy";
 import { Header } from "./header";
 import styles from "./home.module.css";
 import { Seat, Title } from "./lettering";
@@ -30,6 +32,7 @@ export default function Home() {
         <Header />
         <Opening />
       </Work>
+      <About />
       <Writing />
       <Contact />
     </Stage>
@@ -76,6 +79,10 @@ function Contact() {
         <p className={styles.today}>
           Based in Paris. Always happy to talk product, design, AI tools,
           motorcycles or coffee.
+        </p>
+        <p className={styles.colophon}>
+          {colophon.text}{" "}
+          <Link href={colophon.link.url}>{colophon.link.label}</Link>
         </p>
         <ul role="list" className={styles.elsewhere}>
           {elsewhere.map((link) => (

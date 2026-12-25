@@ -296,6 +296,17 @@
   text-wrap: pretty;
 }
 
+.colophon {
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+
+.colophon a {
+  font-weight: 500;
+  text-decoration: underline 2px;
+  text-underline-offset: 0.25em;
+}
+
 .elsewhere {
   display: flex;
   height: max-content;

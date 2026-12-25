@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Project } from "./project";
+import { ProjectIndex } from "./project-index";
 import { projects } from "./projects";
 import styles from "./work.module.css";
 
@@ -13,6 +14,12 @@ export function Work({ children }: { children: ReactNode }) {
         <div>{children}</div>
         <div data-through className={styles.through}>
           <div className={styles.layers}>
+            <ProjectIndex
+              stops={projects.map(({ title }, index) => ({
+                title,
+                stop: stopOf(index),
+              }))}
+            />
             {projects.map((project, index) => (
               <div
                 key={project.title}

@@ -1,0 +1,160 @@
+.project {
+  --picture: clamp(11rem, 17vw, 21rem);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100lvh;
+  padding: 4rem var(--gutter) calc(var(--gutter) + 100lvh - 100svh);
+  overflow: clip;
+  background: var(--ground);
+  color: var(--ink);
+  font-size: clamp(1rem, 1.1vw, 1.375rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+/* What there is to read lies over the toy, but only takes the pointer where there is something to click */
+.head,
+.foot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1rem 2rem;
+  pointer-events: none;
+}
+
+.foot a {
+  pointer-events: auto;
+}
+
+.head {
+  grid-template-columns: minmax(0, 1fr) minmax(0, clamp(20rem, 27vw, 34rem));
+  align-items: end;
+}
+
+.about {
+  display: grid;
+  gap: 0.5rem;
+  padding-bottom: calc(var(--type) * 0.1);
+}
+
+.description {
+  font-size: clamp(1.125rem, 1.4vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+.foot {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+}
+
+.facts {
+  max-width: 30ch;
+  text-wrap: pretty;
+}
+
+.facts li + li {
+  margin-top: 0.4em;
+}
+
+.facts a,
+.real {
+  font-weight: 500;
+  text-decoration: underline 2px;
+  text-underline-offset: 0.25em;
+}
+
+.hint {
+  font-weight: 500;
+  transition: opacity 200ms ease-out;
+}
+
+[data-played] .hint {
+  opacity: 0;
+}
+
+.real {
+  grid-column: 3;
+  justify-self: end;
+  display: grid;
+  gap: 0.6rem;
+  width: var(--picture);
+}
+
+.picture {
+  display: block;
+  overflow: clip;
+  aspect-ratio: 16 / 10;
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+  transform-origin: 100% 100%;
+  transition: transform 220ms var(--ease-out);
+}
+
+.picture img {
+  position: relative;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .real:hover .picture {
+    transform: scale(1.12);
+  }
+}
+
+@media (max-aspect-ratio: 1), (max-width: 47.99rem) {
+  .project {
+    --picture: 42vw;
+  }
+  .title {
+    font-size: min(24vw, 13svh);
+  }
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+  .about {
+    max-width: 34rem;
+    padding: 0;
+  }
+  .foot {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .facts {
+    grid-area: 1 / 1;
+  }
+  .facts li:not(:first-child, :last-child:has(a)) {
+    display: none;
+  }
+  .hint {
+    display: none;
+  }
+  .real {
+    grid-column: 2;
+  }
+}
+
+/* Hardly any height: what you can play with needs it more than the text does */
+@media (max-height: 34rem) and (min-aspect-ratio: 1) {
+  .project {
+    --picture: 9rem;
+    padding-top: 3rem;
+  }
+  .facts li:not(:first-child) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picture {
+    transition: none;
+  }
+}

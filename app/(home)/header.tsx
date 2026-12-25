@@ -8,7 +8,7 @@ import styles from "./home.module.css";
  * The next Tab carries on from the place a link leads to. What is pinned comes
  * earlier in the page than the spot it is shown at.
  */
-function carryOn({ currentTarget }: MouseEvent<HTMLAnchorElement>) {
+export function carryOn({ currentTarget }: MouseEvent<HTMLAnchorElement>) {
   const stop = currentTarget.hash.slice(1);
   const place =
     document.querySelector<HTMLElement>(`[data-stop="${stop}"]`) ??
@@ -25,6 +25,9 @@ export function Header() {
       <nav className={styles.nav}>
         <Link href="#work" onClick={carryOn}>
           Work
+        </Link>
+        <Link href="#about" onClick={carryOn}>
+          About
         </Link>
         <Link href="#writing" onClick={carryOn}>
           Writing

@@ -20,20 +20,6 @@ export function rise(page: HTMLElement, height: number, still: boolean) {
   riser.style.transform = `scaleY(${(0.3 + (full - 0.3) * eased).toFixed(4)})`;
 }
 
-/** Titles on upright screens are as tall as the room above the text and picture lets them be. */
-export function standUp(page: HTMLElement) {
-  const titles = [...page.querySelectorAll<HTMLElement>("[data-tall]")];
-  const sizing = new ResizeObserver(() => {
-    for (const title of titles) {
-      const natural = title.firstElementChild as HTMLElement;
-      const tall = clamp(title.clientHeight / natural.offsetHeight, 1, 3.2);
-      title.style.setProperty("--tall", tall.toFixed(3));
-    }
-  });
-  titles.forEach((title) => sizing.observe(title));
-  return () => sizing.disconnect();
-}
-
 /** Shows what the fish does: once as the page opens, and once when you reach the end. */
 export function greet(page: HTMLElement) {
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");

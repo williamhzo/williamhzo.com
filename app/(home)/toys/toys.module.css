@@ -1,0 +1,199 @@
+.toy {
+  position: absolute;
+  inset: 0;
+}
+
+.toy canvas {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-condensed);
+}
+
+.draggable {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.draggable:active {
+  cursor: grabbing;
+}
+
+.clickable {
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.onAir,
+.tag {
+  position: absolute;
+  font-weight: 500;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.onAir {
+  bottom: 0;
+  left: 50%;
+  translate: -50%;
+}
+
+.tag {
+  top: 0;
+  left: 0;
+  padding: 0.2em 0.6em;
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.tag:empty {
+  display: none;
+}
+
+/* The dial stays clear of what is in the corners */
+.band {
+  inset: calc(4rem + var(--type)) 0 calc(var(--picture) * 0.625 + 4.5rem);
+}
+
+/* Paris */
+
+.paris {
+  position: absolute;
+  inset: calc(4rem + var(--type) * 1.05) var(--gutter) var(--gutter);
+  pointer-events: none;
+}
+
+.map {
+  width: 70%;
+  max-height: 100%;
+  margin-left: 17%;
+  overflow: visible;
+}
+
+.map g {
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 260ms var(--ease-out);
+}
+
+.map path {
+  stroke: var(--ground);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  transition: fill 260ms var(--ease-out);
+}
+
+.map text {
+  font-family: var(--font-condensed);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.map g[data-pointed] {
+  transform: scale(1.09);
+}
+
+.map g[data-first] path {
+  fill: #ffc21a;
+}
+
+.map g[data-first] text {
+  fill: #17150f;
+}
+
+.verdict {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  gap: 0.9rem;
+  width: min(19rem, 21vw);
+  pointer-events: auto;
+}
+
+.sentence {
+  min-height: 2em;
+  font-family: var(--font-condensed);
+  font-size: clamp(1.75rem, 3.2vw, 4rem);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.people button {
+  padding: 0.35em 0.75em;
+  border: 2px solid var(--ink);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.people button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.people button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (max-aspect-ratio: 1), (max-width: 47.99rem) {
+  .toy,
+  .paris {
+    position: relative;
+    inset: auto;
+    flex: 1;
+    min-height: 0;
+  }
+  .toy {
+    margin: 0 calc(var(--gutter) * -1);
+  }
+  .band {
+    margin-block: 1rem;
+  }
+  .paris {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem 0;
+  }
+  .verdict {
+    position: static;
+    width: auto;
+  }
+  .sentence {
+    min-height: 0;
+  }
+  .map {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+  }
+}
+
+@media (max-height: 34rem) and (min-aspect-ratio: 1) {
+  .paris {
+    inset: 3rem var(--gutter) 1rem;
+  }
+  .map {
+    width: 60%;
+    height: 100%;
+    margin-left: 20%;
+  }
+  .verdict {
+    bottom: 0;
+    width: 24vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map g,
+  .map path {
+    transition: none;
+  }
+}
