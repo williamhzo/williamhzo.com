@@ -5,7 +5,7 @@ export const about = {
   paragraphs: [
     "I’m William, a product engineer in Paris. I figure out what to build, design it and write the code, usually in that order.",
     "I trained as a mechanical engineer. I pulled metal parts apart in a test lab, helped build a 20,000 m² car park in Bordeaux and rolled out supply chain software for Airbus as a Capgemini consultant.",
-    "Then I spent 13 months backpacking through 19 countries, teaching myself to code on the way. I came back, became the first frontend engineer at Mansa and ended up leading a team of four.",
+    "Then I spent 13 months backpacking through 19 countries, teaching myself to code on the way. I came back, became the first frontend engineer at Mansa and ended up leading a team of four. Since then: a social app, an Ethereum network, aircraft parts and a lot of radio.",
   ],
   languages: "French, English, Spanish and a little Portuguese",
   path: [
@@ -26,7 +26,7 @@ export const about = {
       company: "Mansa",
       role: "Frontend Engineer, then Lead",
       years: "2020 – 2022",
-      note: "Led a team of four, hired six engineers",
+      note: "Led a team of four, hired six frontend engineers",
     },
     {
       company: "Capgemini",

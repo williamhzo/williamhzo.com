@@ -41,8 +41,8 @@ export const projects: ProjectProps[] = [
     years: "2026 – now",
     facts: [
       "About 190 handpicked stations in 42 countries",
+      "One lives on a narrowboat, one in a shipping container",
       "On the web and Android, iPhone in beta",
-      "One is on a narrowboat, one in a shipping container",
     ],
     url: paths.scenes,
     domain: "scenesradio.com",
@@ -57,7 +57,7 @@ export const projects: ProjectProps[] = [
   {
     title: "Klap",
     description:
-      "Startups outgrow their tools fast. I find out what’s getting in the way, then design and build something better.",
+      "Startups outgrow their internal tools fast. At Klap, I work out what should replace them, then design and build it.",
     role: "Product Engineer",
     years: "2026 – now",
     facts: [
@@ -101,13 +101,13 @@ export const projects: ProjectProps[] = [
   {
     title: "Shape",
     description:
-      "Shape is an Ethereum network for digital art. I designed and built marketplaces and agentic fintech products, plus open-source tools for developers.",
+      "Shape is an Ethereum network for NFTs. I designed and built marketplaces and agentic fintech products, plus a starter kit for developers.",
     role: "Product Engineer",
     years: "2024 – 2026",
     facts: [
       "Builder Kit, an open-source starter for onchain apps",
       "An MCP server that lets AI agents read the chain",
-      "Hackathons, guides and most of the docs",
+      "Ran hackathons, wrote guides and docs",
     ],
     source: { label: "Builder Kit on GitHub", url: paths.builderkit },
     url: paths.shape,
@@ -127,8 +127,8 @@ export const projects: ProjectProps[] = [
     role: "Staff Product Engineer",
     years: "2025 – 2026",
     facts: [
+      "For repair shops, their customers and their suppliers",
       "One record per part, a separate view for each company",
-      "Full stack, across several products",
     ],
     url: paths.athena,
     domain: "athena.aero",
