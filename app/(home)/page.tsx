@@ -7,6 +7,7 @@ import { Header } from "./header";
 import styles from "./home.module.css";
 import { Seat, Title } from "./lettering";
 import { Opening } from "./opening";
+import { Posts } from "./posts";
 import { Stage } from "./stage";
 import { Work } from "./work";
 
@@ -18,12 +19,6 @@ const elsewhere = [
 ];
 
 const featuredPosts = ["shape", "pixel-perfect"];
-
-const monthYear = new Intl.DateTimeFormat("en", {
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-});
 
 export default function Home() {
   return (
@@ -49,19 +44,7 @@ async function Writing() {
       <h2 className={styles.title}>
         <Title seat="i">Writing</Title>
       </h2>
-      <ul role="list">
-        {posts.map((post) => (
-          <li key={post.slug}>
-            <Link href={paths.post(post.slug)} className={styles.post}>
-              <h3 className={styles.postTitle}>{post.title}</h3>
-              <p>{post.description}</p>
-              <p className={styles.date}>
-                {monthYear.format(new Date(post.publishedDate))}
-              </p>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <Posts posts={posts} />
       <Link href={paths.notes} className={styles.allNotes}>
         All notes
       </Link>

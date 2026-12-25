@@ -32,7 +32,8 @@ function shade(x: number, y: number, bloom: number, sway: number) {
     const along = (x * sin - y * cos) / long;
     if (along < -0.02 || along > 1) continue;
     // Petals curl outwards as they open.
-    const across = x * cos + y * sin - Math.sign(lean) * bloom * along ** 3 * 0.2;
+    const across =
+      x * cos + y * sin - Math.sign(lean) * bloom * along ** 3 * 0.2;
     const half =
       wide * Math.sin(Math.PI * clamp(along, 0, 1) ** 0.72) ** 0.72 + 0.012;
     const edge = Math.abs(across) / half;
@@ -61,8 +62,11 @@ export function Tulip() {
       canvas,
       ({ ctx, width, height, time, dt, drift, still, pointer }) => {
         const cell = clamp(Math.sqrt(width * height) / 74, 6.5, 15);
-        const long = Math.min(height * 0.72, width * 0.95);
-        const foot = { x: width * 0.5, y: height * 0.8 };
+        const long = Math.min(height * 0.7, width * 0.95);
+        const foot = {
+          x: width * (width < 700 ? 0.47 : 0.5),
+          y: height * (width < 700 ? 0.74 : 0.8),
+        };
         const ease = (speed: number) => (still ? 1 : 1 - Math.exp(-dt * speed));
 
         const heart = { x: foot.x, y: foot.y - long * 0.45 };
@@ -107,12 +111,16 @@ export function Tulip() {
               sway,
             );
             const close =
-              press * Math.exp(-(((x - lens.x) ** 2 + (y - lens.y) ** 2) / reach ** 2));
+              press *
+              Math.exp(-(((x - lens.x) ** 2 + (y - lens.y) ** 2) / reach ** 2));
             // The paper has a grain that only shows under the pointer.
             const amount = value || -close * 0.3;
             const radius =
-              cell * 0.6 * Math.sqrt(clamp(Math.abs(amount), 0, 1)) *
-              (1 + close * 0.55) * (value ? 1 : 0.42);
+              cell *
+              0.6 *
+              Math.sqrt(clamp(Math.abs(amount), 0, 1)) *
+              (1 + close * 0.55) *
+              (value ? 1 : 0.42);
             if (radius < 0.4) continue;
             const path = amount > 0 ? light : dark;
             path.moveTo(x + radius, y);
@@ -127,7 +135,7 @@ export function Tulip() {
     );
   }, []);
   return (
-    <div className={styles.toy}>
+    <div className={`${styles.toy} ${styles.deep}`}>
       <canvas ref={start} aria-hidden="true" />
     </div>
   );

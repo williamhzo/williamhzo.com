@@ -43,8 +43,12 @@ export function Fan() {
     return mountToy(
       canvas,
       ({ ctx, width, height, dt, drift, still, pointer }) => {
-        const size = Math.min(height * 0.42, width * 0.4);
-        const centre = { x: width * 0.51, y: height * 0.6 };
+        const isUpright = height > width;
+        const size = Math.min(height * (isUpright ? 0.35 : 0.38), width * 0.36);
+        const centre = {
+          x: width * (isUpright ? 0.51 : 0.53),
+          y: height * (isUpright ? 0.5 : 0.58),
+        };
         const ease = (rate: number) => (still ? 1 : 1 - Math.exp(-dt * rate));
 
         const isUpper = pointer.y < centre.y;
@@ -111,11 +115,13 @@ export function Fan() {
           const angle = (index / 48) * Math.PI * 2;
           trace(
             casing,
-            lip.map(([radius, z]): Vec => [
-              Math.cos(angle) * radius,
-              Math.sin(angle) * radius,
-              z,
-            ]),
+            lip.map(
+              ([radius, z]): Vec => [
+                Math.cos(angle) * radius,
+                Math.sin(angle) * radius,
+                z,
+              ],
+            ),
           );
         }
         ctx.globalAlpha = 0.34;
@@ -130,18 +136,17 @@ export function Fan() {
 
         // Which blade is under the pointer
         let held = -1;
-        const middles = Array.from({ length: BLADES }, (_, index) =>
-          project(onBlade(spin + (index / BLADES) * Math.PI * 2, 0.62, 0.5)),
-        );
         if (pointer.isOver) {
-          let best = size * 0.24;
-          middles.forEach(([x, y], index) => {
-            const distance = Math.hypot(x - pointer.x, y - pointer.y);
-            if (distance < best) {
+          let best = size * 0.12;
+          for (let index = 0; index < BLADES; index++)
+            for (const r of [0.2, 0.4, 0.6, 0.8, 1]) {
+              const angle = spin + (index / BLADES) * Math.PI * 2;
+              const [x, y] = project(onBlade(angle, r, 0.5));
+              const distance = Math.hypot(x - pointer.x, y - pointer.y);
+              if (distance >= best) continue;
               best = distance;
               held = index;
             }
-          });
         }
 
         for (let index = 0; index < BLADES; index++) {
@@ -190,11 +195,13 @@ export function Fan() {
           const angle = spin + (index / 12) * Math.PI * 2;
           trace(
             nose,
-            steps.map((t): Vec => [
-              Math.cos(angle) * HUB * Math.sqrt(t),
-              Math.sin(angle) * HUB * Math.sqrt(t),
-              -0.02 - (1 - t) * 0.26,
-            ]),
+            steps.map(
+              (t): Vec => [
+                Math.cos(angle) * HUB * Math.sqrt(t),
+                Math.sin(angle) * HUB * Math.sqrt(t),
+                -0.02 - (1 - t) * 0.26,
+              ],
+            ),
           );
         }
         ctx.globalAlpha = 0.4;

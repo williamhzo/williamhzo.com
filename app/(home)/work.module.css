@@ -87,6 +87,13 @@
   text-decoration-color: currentColor;
 }
 
+@media (max-width: 22rem) {
+  .index {
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .index a:hover {
     text-decoration-color: currentColor;

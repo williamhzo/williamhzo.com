@@ -152,6 +152,10 @@
   .toy {
     margin: 0 calc(var(--gutter) * -1);
   }
+  /* Grows from under what is at the foot of the screen */
+  .deep {
+    margin-bottom: calc(var(--foot) * -1);
+  }
   .band {
     margin-block: 1rem;
   }
@@ -177,17 +181,44 @@
 }
 
 @media (max-height: 34rem) and (min-aspect-ratio: 1) {
+  .toy,
   .paris {
-    inset: 3rem var(--gutter) 1rem;
+    position: absolute;
+    inset: 0 0 0 46vw;
+    margin: 0;
   }
-  .map {
-    width: 60%;
-    height: 100%;
-    margin-left: 20%;
+  .paris {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem var(--gutter) 1rem 0;
   }
   .verdict {
-    bottom: 0;
-    width: 24vw;
+    position: static;
+    width: auto;
+  }
+  .sentence {
+    min-height: 0;
+  }
+  .map {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+  }
+  .band {
+    margin-block: 3rem 2rem;
+  }
+}
+
+@media (max-height: 40rem) and (max-width: 47.99rem) {
+  .paris {
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+  }
+  .people button {
+    padding: 0.2em 0.5em;
+    font-size: 0.8125rem;
   }
 }
 

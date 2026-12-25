@@ -55,7 +55,7 @@ export function Project({
           <span className={styles.picture}>
             <Image src={image} alt={alt} sizes="24rem" loading="eager" />
           </span>
-          <span>{domain}</span>
+          <span className={styles.domain}>{domain}</span>
         </Link>
       </div>
     </article>

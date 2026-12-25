@@ -7,16 +7,10 @@ import {
   type FocusEvent,
   type ReactNode,
 } from "react";
-import { Special_Gothic_Condensed_One } from "next/font/google";
 import { mountBlink } from "./blink";
 import { SETTLE } from "./engine";
+import { condensed } from "./font";
 import styles from "./home.module.css";
-
-const condensed = Special_Gothic_Condensed_One({
-  subsets: ["latin"],
-  variable: "--font-condensed",
-  weight: "400",
-});
 
 /**
  * A link in a pinned layer always counts as on screen, even before its turn or

@@ -9,7 +9,9 @@ export function About() {
     <section id="about" className={styles.about}>
       <div className={styles.story}>
         <h2 className={`${home.title} ${styles.title}`}>
-          <Title seat="i">{about.title}</Title>
+          <Title seat="i" swell={0.35}>
+            {about.title}
+          </Title>
         </h2>
         <div className={styles.text}>
           <p className={styles.lead}>{lead}</p>

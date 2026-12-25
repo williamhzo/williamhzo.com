@@ -1,5 +1,6 @@
 .project {
   --picture: clamp(11rem, 17vw, 21rem);
+  --foot: calc(var(--picture) * 0.625 + 2rem + var(--gutter));
   position: relative;
   isolation: isolate;
   display: flex;
@@ -70,11 +71,15 @@
 }
 
 .hint {
+  padding: 0.2em 0.6em;
+  background: var(--ground);
   font-weight: 500;
   transition: opacity 200ms ease-out;
 }
 
 [data-played] .hint {
+  padding: 0.2em 0.6em;
+  background: var(--ground);
   opacity: 0;
 }
 
@@ -84,6 +89,12 @@
   display: grid;
   gap: 0.6rem;
   width: var(--picture);
+}
+
+.domain {
+  width: max-content;
+  padding: 0 0.3em 0 0;
+  background: var(--ground);
 }
 
 .picture {
@@ -114,7 +125,7 @@
   .project {
     --picture: 42vw;
   }
-  .title {
+  .project .title {
     font-size: min(24vw, 13svh);
   }
   .head {
@@ -135,6 +146,8 @@
     display: none;
   }
   .hint {
+    padding: 0.2em 0.6em;
+    background: var(--ground);
     display: none;
   }
   .real {
@@ -142,14 +155,39 @@
   }
 }
 
-/* Hardly any height: what you can play with needs it more than the text does */
-@media (max-height: 34rem) and (min-aspect-ratio: 1) {
+/* Hardly any height: what you can play with needs it more than the corners do */
+@media (max-height: 40rem) and (max-width: 47.99rem),
+  (max-height: 34rem) and (min-aspect-ratio: 1) {
   .project {
-    --picture: 9rem;
-    padding-top: 3rem;
+    --foot: 3rem;
+    padding-top: 3.25rem;
+    font-size: 0.9375rem;
   }
-  .facts li:not(:first-child) {
+  .description {
+    font-size: 1.0625rem;
+  }
+  .facts,
+  .hint,
+  .picture {
     display: none;
+  }
+  .real {
+    width: auto;
+  }
+}
+
+@media (max-height: 34rem) and (min-aspect-ratio: 1) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    width: 38vw;
+  }
+  .project .title {
+    font-size: 20svh;
+  }
+  .real {
+    grid-column: 1;
+    justify-self: start;
   }
 }
 

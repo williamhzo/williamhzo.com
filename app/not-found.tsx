@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "./(home)/copy";
+import home from "./(home)/home.module.css";
+import { Title } from "./(home)/lettering";
+import { Perch } from "./(home)/perch";
+import styles from "./(home)/perch.module.css";
 
 export const metadata: Metadata = {
   title: notFound.title,
@@ -8,15 +12,14 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="mx-auto flex max-w-(--breakpoint-md) flex-col items-start gap-6 px-6 pt-24 pb-24">
-      <h1 className="text-accent font-medium">{notFound.title}</h1>
-      <p>{notFound.text}</p>
-      <Link
-        href="/"
-        className="text-muted-foreground hover:text-accent transition-colors duration-150"
-      >
+    <Perch>
+      <h1 className={`${home.title} ${styles.title}`}>
+        <Title seat="i">{notFound.title}</Title>
+      </h1>
+      <p className={styles.intro}>{notFound.text}</p>
+      <Link href="/" className={styles.back}>
         {notFound.link}
       </Link>
-    </section>
+    </Perch>
   );
 }

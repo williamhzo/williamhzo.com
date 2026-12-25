@@ -74,9 +74,11 @@ export function Dots() {
             const inside = mix(shapes[from](x, y), shapes[to](x, y), changed);
             const crest = Math.sin(clamp(changed, 0, 1) * Math.PI);
             const full = smooth(0.5 - inside * 2.6);
+            const near = smooth(1.9 - Math.hypot(u, v));
             const radius =
               cell *
-              (mix(0.08 * smooth(2.1 - Math.hypot(u, v)), 0.56, full) + crest * 0.1 * (since < 1 ? 1 : 0));
+              (mix(0.08 * near, 0.56, full) +
+                crest * (since < 1 ? 0.1 : 0) * near);
 
             let goalX = 0;
             let goalY = 0;

@@ -67,7 +67,9 @@ export function Dial() {
     return mountToy(
       canvas,
       ({ ctx, width, height, time, dt, drift, still, pointer }) => {
-        const size = Math.round(Math.min(height * 0.62, width * (width < 700 ? 0.4 : 0.3)));
+        const size = Math.round(
+          Math.min(height * 0.62, width * (width < 700 ? 0.4 : 0.3)),
+        );
         if (size !== drawnAt) render(size);
         const gap = size * 0.55;
         const centres: number[] = [];
@@ -140,7 +142,7 @@ export function Dial() {
 
         // The scale under it
         const step = size * 0.11;
-        const from = -((-where(at)) % step) - step;
+        const from = -(-where(at) % step) - step;
         ctx.fillStyle = INK;
         for (let mark = -from - step * 2; mark < width + step; mark += step) {
           const id = Math.round((mark - shift) / step);

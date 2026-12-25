@@ -208,7 +208,7 @@
   border-top: 2px solid var(--blue);
 }
 
-.writing li:last-child .post {
+.posts li:last-child .post {
   border-bottom: 2px solid var(--blue);
 }
 
