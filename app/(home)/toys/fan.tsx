@@ -127,14 +127,14 @@ export function Fan() {
             ),
           );
         }
-        ctx.globalAlpha = 0.34;
+        ctx.globalAlpha = 0.45;
         ctx.lineWidth = fine;
         ctx.stroke(casing);
         ctx.globalAlpha = 1;
         const rims = new Path2D();
         trace(rims, ring(1.1, -0.2));
         trace(rims, ring(1, 0.02));
-        ctx.lineWidth = fine * 2.4;
+        ctx.lineWidth = fine * 3;
         ctx.stroke(rims);
 
         // Which blade is under the pointer
@@ -162,7 +162,7 @@ export function Fan() {
           outline.closePath();
           ctx.fillStyle = index === held ? INK : "#d9d4ff";
           ctx.fill(outline);
-          ctx.lineWidth = fine * 1.7;
+          ctx.lineWidth = fine * 2;
           ctx.stroke(outline);
           const ribs = new Path2D();
           for (const s of [0.25, 0.5, 0.75])

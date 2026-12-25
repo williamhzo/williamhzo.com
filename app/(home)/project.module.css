@@ -238,7 +238,7 @@
   }
   .foot {
     grid-template-columns: auto minmax(0, 1fr);
-    width: 42vw;
+    width: max(42vw, 20rem);
   }
   .facts {
     grid-area: 1 / 2;

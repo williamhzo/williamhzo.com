@@ -11,7 +11,7 @@ import {
 import { mountBlink } from "./blink";
 import { SETTLE } from "./engine";
 import { condensed } from "./font";
-import { focusOnHash, focusOnSeen } from "./header";
+import { focusOnSeen, isForNewTab } from "./header";
 import styles from "./home.module.css";
 
 /**
@@ -36,7 +36,7 @@ function dropHash(event: MouseEvent<HTMLElement>) {
   if (!window.location.hash || !link) return;
   // This page stays where it is when a link opens another tab or an email.
   const isElsewhere = link.target || link.origin !== window.location.origin;
-  if (isElsewhere || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  if (isElsewhere || isForNewTab(event)) return;
   const { pathname, search } = window.location;
   window.history.replaceState(window.history.state, "", pathname + search);
 }
@@ -57,18 +57,18 @@ export function Stage({ children }: { children: ReactNode }) {
     const canvas = page?.querySelector<HTMLCanvasElement>(":scope > canvas");
     if (!page || !canvas) return;
     const links = [...page.querySelectorAll("a")];
-    if (focused.current < 0) focusOnHash(window.location.hash);
-    else links[focused.current].focus({ preventScroll: true });
+    links[focused.current]?.focus({ preventScroll: true });
     const unmount = mountBlink(page, canvas);
     let settling = 0;
-    // The scroll comes back after this, and the project with it.
-    const onBack = () => {
+    // The scroll follows an address, and the project follows the scroll.
+    const onArrival = () => {
       window.clearTimeout(settling);
       settling = window.setTimeout(focusOnSeen, 300);
     };
-    window.addEventListener("popstate", onBack);
+    if (window.location.hash) onArrival();
+    window.addEventListener("popstate", onArrival);
     return () => {
-      window.removeEventListener("popstate", onBack);
+      window.removeEventListener("popstate", onArrival);
       window.clearTimeout(settling);
       focused.current = links.findIndex(
         (link) => link === document.activeElement,

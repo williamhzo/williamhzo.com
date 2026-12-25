@@ -81,6 +81,7 @@
 .index a {
   pointer-events: auto;
   padding: 0.5rem 0;
+  scroll-margin-top: 1rem;
   text-decoration: underline 2px transparent;
   text-underline-offset: 0.25em;
 }
@@ -97,8 +98,8 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .index a:hover {
-    text-decoration-color: currentColor;
+  .index a:hover:not([aria-current]) {
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
   }
 }
 
