@@ -26,7 +26,7 @@ export const about = {
       company: "Mansa",
       role: "Frontend Engineer, then Lead",
       years: "2020 – 2022",
-      note: "Led a team of four, hired six frontend engineers",
+      note: "Loans for freelancers. Led a team of four, hired six engineers",
     },
     {
       company: "Capgemini",

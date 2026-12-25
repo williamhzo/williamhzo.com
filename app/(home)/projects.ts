@@ -61,8 +61,8 @@ export const projects: ProjectProps[] = [
     role: "Product Engineer",
     years: "2026 – now",
     facts: [
-      "A four-person team of former tech operators",
-      "Custom tools, sales ops, automation and AI",
+      "Three people and an AI called Lisa",
+      "The team covers custom tools, sales ops and AI",
       "Scenes is one of its in-house products",
     ],
     url: paths.klap,
@@ -83,8 +83,8 @@ export const projects: ProjectProps[] = [
     years: "2026",
     facts: [
       "10 dimensions, from housing prices to nightlife",
-      "Official open data, in French and English",
-      "Open source, MIT license",
+      "Reweighted for tourists, families or business owners",
+      "Open data, open source, in French and English",
     ],
     source: { label: "Quartier on GitHub", url: paths.quartierRepo },
     url: paths.quartier,
@@ -101,7 +101,7 @@ export const projects: ProjectProps[] = [
   {
     title: "Shape",
     description:
-      "Shape is an Ethereum network for NFTs. I designed and built marketplaces and agentic fintech products, plus a starter kit for developers.",
+      "Shape is an Ethereum network for NFTs. I designed and built marketplaces and agentic fintech products, and gave other developers a head start.",
     role: "Product Engineer",
     years: "2024 – 2026",
     facts: [
@@ -133,7 +133,7 @@ export const projects: ProjectProps[] = [
     url: paths.athena,
     domain: "athena.aero",
     image: athena,
-    alt: "The Athena homepage: “Keep aviation moving” beside a wireframe jet engine",
+    alt: "An earlier Athena homepage: “Keep aviation moving” beside a wireframe jet engine",
     ground: "#d9d4ff",
     ink: "#3a2ec4",
     focus: "0 0",
