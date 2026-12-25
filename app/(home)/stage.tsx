@@ -2,7 +2,6 @@
 
 import {
   useCallback,
-  useRef,
   useSyncExternalStore,
   type FocusEvent,
   type MouseEvent,
@@ -27,7 +26,8 @@ function bringUp(target: Element, page: HTMLElement) {
   const stop = target.closest<HTMLElement>("[data-stop]")?.dataset.stop;
   if (!stop) return;
   document.getElementById(stop)?.scrollIntoView();
-  target.scrollIntoView({ block: "nearest" });
+  // Pinned, it is on screen by now, even if the dive still has it larger than the window.
+  if (isCalmNow()) target.scrollIntoView({ block: "nearest" });
   page.dispatchEvent(new Event(SETTLE));
 }
 
@@ -46,6 +46,7 @@ function dropHash(event: MouseEvent<HTMLElement>) {
 }
 
 const CALM = "(prefers-reduced-motion: reduce)";
+const isCalmNow = () => window.matchMedia(CALM).matches;
 
 function watchCalm(onChange: () => void) {
   const calm = window.matchMedia(CALM);
@@ -56,29 +57,39 @@ function watchCalm(onChange: () => void) {
 function onClick(event: MouseEvent<HTMLElement>) {
   dropHash(event);
   // A screen reader can press what is not on screen, without a pointer or the focus.
-  const pressed = (event.target as Element).closest("a, button");
+  const pressed = (event.target as Element).closest(
+    "[data-project] :is(a, button)",
+  );
   if (pressed && !event.detail && pressed !== document.activeElement)
     bringUp(pressed, event.currentTarget);
 }
 
+/** Which link had the focus when the page went away, for when it is back. */
+let left = -1;
+
 /** The page, with a canvas over the screen for the fish. */
 export function Stage({ children }: { children: ReactNode }) {
-  // Which link had the focus, for when the page starts over.
-  const focused = useRef(-1);
   const start = useCallback((page: HTMLDivElement | null) => {
     const canvas = page?.querySelector<HTMLCanvasElement>(":scope > canvas");
     if (!page || !canvas) return;
     const links = [...page.querySelectorAll("a")];
-    links[focused.current]?.focus({ preventScroll: true });
     const unmount = mountBlink(page, canvas);
     let settling = 0;
     let landing = 0;
-    // The scroll follows an address, and the project follows the scroll.
+    let link: HTMLElement | undefined = links[left];
+    const land = () => {
+      const { top = -1 } = link?.getBoundingClientRect() ?? {};
+      if (top > 0 && top < window.innerHeight)
+        link?.focus({ preventScroll: true });
+      link = undefined;
+      focusOnSeen(isCalmNow());
+    };
+    // The scroll follows an address. Some browsers take the focus away again after it.
     const onArrival = () => {
       cancelAnimationFrame(landing);
       window.clearTimeout(settling);
-      landing = requestAnimationFrame(focusOnSeen);
-      settling = window.setTimeout(focusOnSeen, 300);
+      landing = requestAnimationFrame(land);
+      settling = window.setTimeout(land, 300);
     };
     onArrival();
     window.addEventListener("popstate", onArrival);
@@ -86,17 +97,11 @@ export function Stage({ children }: { children: ReactNode }) {
       window.removeEventListener("popstate", onArrival);
       cancelAnimationFrame(landing);
       window.clearTimeout(settling);
-      focused.current = links.findIndex(
-        (link) => link === document.activeElement,
-      );
+      left = links.findIndex((link) => link === document.activeElement);
       unmount();
     };
   }, []);
-  const isCalm = useSyncExternalStore(
-    watchCalm,
-    () => window.matchMedia(CALM).matches,
-    () => false,
-  );
+  const isCalm = useSyncExternalStore(watchCalm, isCalmNow, () => false);
   return (
     <div
       // Starts over, so that nothing of a dive halfway through is left behind.

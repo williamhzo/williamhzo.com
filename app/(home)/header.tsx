@@ -26,22 +26,34 @@ export function carryOn(event: MouseEvent<HTMLAnchorElement>) {
 export const isForNewTab = ({ metaKey, ctrlKey, shiftKey }: MouseEvent) =>
   metaKey || ctrlKey || shiftKey;
 
+/** What the scroll is on. It knows the project before the blink has shown it. */
+function findSeen(isCalm: boolean) {
+  const middle = window.innerHeight / 2;
+  const find = (selector: string, y: number) =>
+    [...document.querySelectorAll<HTMLElement>(selector)].findLast(
+      (one) => one.getBoundingClientRect().top <= y,
+    );
+  const look = find("[data-looks] > *", isCalm ? middle : 1);
+  return (
+    find("section, footer", middle) ??
+    document.querySelector<HTMLElement>(
+      look ? `[data-project][data-stop="${look.id}"]` : "header",
+    )!
+  );
+}
+
 /** For when the browser went to a place on its own, and left the focus elsewhere. */
-export function focusOnSeen() {
-  const { innerWidth, innerHeight } = window;
-  const seen =
-    document
-      .elementFromPoint(innerWidth / 2, innerHeight / 2)
-      ?.closest<HTMLElement>("[data-project], section, footer") ??
-    // Halfway through a blink there is nothing to point at.
-    document.querySelector<HTMLElement>("[data-seen] > [data-shown]") ??
-    document.querySelector("header")!;
-  const focused = document.activeElement;
+export function focusOnSeen(isCalm: boolean) {
+  const focused = document.activeElement!;
   // A page opened at the top starts there by itself.
   if (focused === document.body && !window.scrollY) return;
-  const isOnName =
-    seen.matches("[data-project]") && focused?.closest("[data-index]");
-  if (!isOnName && !seen.contains(focused)) focusOn(seen);
+  const seen = findSeen(isCalm);
+  const isPinned = focused.closest("[data-stop]");
+  const { top, bottom } = focused.getBoundingClientRect();
+  const isStillGood = isPinned
+    ? seen.matches("[data-project]") && focused.closest("[data-index]")
+    : focused !== document.body && bottom > 0 && top < window.innerHeight;
+  if (!isStillGood && !seen.contains(focused)) focusOn(seen);
 }
 
 export function Header() {

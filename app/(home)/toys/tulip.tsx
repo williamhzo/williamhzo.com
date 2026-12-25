@@ -58,6 +58,7 @@ function shade(
 export function Tulip() {
   const start = useCallback((canvas: HTMLCanvasElement | null) => {
     if (!canvas) return;
+    const result = canvas.nextElementSibling as HTMLElement;
     let bloom = 0;
     let sway = 0;
     let swayVelocity = 0;
@@ -90,6 +91,7 @@ export function Tulip() {
           : 0;
         if (pointer.isClicked) open = still && open ? 0 : 2.4;
         else if (!still) open = Math.max(0, open - dt);
+        result.dataset.result = `The tulip ${still && open ? "closes" : "opens"}.`;
         const goal = drift * 0.75 + Math.max(near, open ? 1 : 0) * 0.8;
         bloom = mix(
           bloom,

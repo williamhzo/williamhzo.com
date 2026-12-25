@@ -33,10 +33,13 @@ const colorsAt = (place: number) =>
 function District({
   area: { number, d, x, y, size },
   place,
+  wait = 0,
   onPoint,
 }: {
   area: (typeof paris.areas)[number];
   place: number;
+  /** Milliseconds before it changes color. */
+  wait?: number;
   onPoint?: () => void;
 }) {
   const { fill, ink } = colorsAt(place);
@@ -46,7 +49,7 @@ function District({
       style={
         {
           transformOrigin: `${x}px ${y}px`,
-          "--wait": `${place * 18}ms`,
+          "--wait": `${wait}ms`,
         } as CSSProperties
       }
       onPointerEnter={onPoint}
@@ -63,6 +66,7 @@ function District({
 /** Paris, ranked for someone. */
 export function Paris() {
   const [person, setPerson] = useState(0);
+  const [before, setBefore] = useState(0);
   const [pointed, setPointed] = useState<number>();
   const best = paris.areas.find(({ ranks }) => ranks[person] === 1)!;
   const area = paris.areas.find(({ number }) => number === pointed) ?? best;
@@ -91,6 +95,7 @@ export function Paris() {
               type="button"
               aria-pressed={index === person}
               onClick={() => {
+                setBefore(person);
                 setPerson(index);
                 setPointed(undefined);
               }}
@@ -126,6 +131,8 @@ export function Paris() {
             key={one.number}
             area={one}
             place={one.ranks[person]}
+            // Down the ranking, but there is never more than one winner.
+            wait={one.ranks[before] === 1 ? 18 : one.ranks[person] * 18}
             onPoint={() => setPointed(one.number)}
           />
         ))}
