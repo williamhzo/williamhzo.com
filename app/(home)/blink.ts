@@ -32,7 +32,7 @@ export function mountBlink(page: HTMLElement, canvas: HTMLCanvasElement) {
 
   function show(next: number) {
     // Tab carries on from the project on screen, not from the one a link led to before.
-    if (document.activeElement === layers[current]) {
+    if (layers[current].contains(document.activeElement)) {
       layers[next].tabIndex = -1;
       layers[next].focus({ preventScroll: true });
     }

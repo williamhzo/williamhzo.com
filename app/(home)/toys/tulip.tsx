@@ -27,7 +27,7 @@ function shade(
 ) {
   let value = 0;
   // The stem
-  const bend = x - y * y * 0.12 + 0.02;
+  const bend = x - y * y * 0.06 + 0.02;
   if (y > -0.03 && Math.abs(bend) < 0.035) value = -0.95;
   // A leaf
   const leaf = Math.hypot((x - 0.2 - y * 0.12) / 0.1, (y - 0.42) / 0.36);
@@ -76,7 +76,7 @@ export function Tulip() {
             : Math.min(height * 0.64, width * 0.4);
         const foot = {
           x: width * 0.47,
-          y: height * (isStacked ? 0.64 : width < 700 ? 0.74 : 0.8),
+          y: height * (isStacked ? 0.62 : width < 700 ? 0.74 : 0.8),
         };
         const ease = (speed: number) => (still ? 1 : 1 - Math.exp(-dt * speed));
 

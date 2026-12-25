@@ -164,6 +164,9 @@
 }
 
 @media (max-width: 47.99rem) {
+  .facts {
+    text-wrap: balance;
+  }
   .facts li:not(:first-child, :last-child:has(a)) {
     display: none;
   }
@@ -209,7 +212,7 @@
 @media (max-height: 36rem) and (max-width: 47.99rem),
   (max-height: 34rem) and (min-aspect-ratio: 1) {
   .project {
-    --foot: 3rem;
+    --foot: 3.75rem;
   }
   .hint {
     position: absolute;

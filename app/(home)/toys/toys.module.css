@@ -11,7 +11,7 @@
 
 .draggable {
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 
 .draggable:active {
@@ -20,7 +20,7 @@
 
 .clickable {
   cursor: pointer;
-  touch-action: pan-y;
+  touch-action: manipulation;
 }
 
 .onAir,
@@ -128,7 +128,7 @@
 }
 
 .sentence {
-  max-width: min(19rem, 21vw);
+  max-width: min(19rem, 18vw);
   font-family: var(--font-condensed);
   font-size: clamp(1.75rem, 3.2vw, 4rem);
   line-height: 1;
@@ -251,8 +251,14 @@
     padding: 0.5rem 0;
   }
   .people button {
-    padding: 0.2em 0.5em;
+    padding: 0.4em 0.5em;
     font-size: 0.8125rem;
+  }
+}
+
+@media (scripting: none) {
+  .people {
+    display: none;
   }
 }
 
